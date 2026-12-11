@@ -77,7 +77,7 @@ elif lower_title.startswith("fix 2/3:"):
         readme = replace_block(readme, "STATUS", f"""<blockquote>
   <b>✅ Quote restored by @{author}!</b><br />
   <b>⚠️ Bug 3/3 Detected:</b> One last glitch — the 3D core on the right is still drifting off-axis.<br />
-  <i>Hint: Inspect the raw SVG source or click the core to calibrate it on my site, then <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5BCALIBRATION_TOKEN%5D&body=Core+calibrated!">submit Fix 3/3 here</a>.</i>
+  <i>Hint: Click the spinning donut to visit my site and find the calibration token, then <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5BCALIBRATION_TOKEN%5D&body=Core+calibrated!">submit Fix 3/3 here</a>.</i>
 </blockquote>""")
         readme = log_solver(readme, author, "Bug 2/3 (`intro-quote`)", now)
 
@@ -86,7 +86,7 @@ elif lower_title.startswith("fix 2/3:"):
             f"Spot on, @{author}! 🙌 My intro quote is back to normal.\n\n"
             f"### 🔍 Final Boss: Bug 3/3\n"
             f"Only one thing left broken: the **3D core** on the right is drifting off-axis.\n"
-            f"Inspect its raw SVG XML or click through to my site to grab the calibration token, then open **Fix 3/3**!"
+            f"Open the site linked by the spinning donut to grab the calibration token, then open **Fix 3/3**!"
         )
     else:
         reply = f"Not quite, @{author}! That doesn't match the quote author. Check `github.com/Fred-CodeCrafts.keys` and my sidebar Organizations for clues."
@@ -106,7 +106,7 @@ elif lower_title.startswith("fix 3/3:"):
         state["updated_at"] = now
 
         readme = replace_block(readme, "DONUT", """<a href="https://fred-codecrafts.github.io">
-  <img src="./assets/donut-calibrated.svg" width="100%" alt="Calibrated 3D Core" />
+  <img src="./assets/donut-calibrated.gif" width="100%" alt="Calibrated spinning ASCII donut" />
 </a>
 <br />
 <sub><code>CORE_AXIS: LOCKED // 100% OPERATIONAL</code></sub>""")
@@ -124,7 +124,7 @@ elif lower_title.startswith("fix 3/3:"):
             f"Here is your secret stash link: {FINAL_REWARD_URL}"
         )
     else:
-        reply = f"Calibration failed, @{author}! Double-check the token from the 3D core SVG or my web console."
+        reply = f"Calibration failed, @{author}! Double-check the token on my site or in my web console."
 
 else:
     reply = (

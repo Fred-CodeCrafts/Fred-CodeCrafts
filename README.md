@@ -80,7 +80,7 @@
     <td width="42%" valign="top" align="center">
       <!-- BUG_STATE:DONUT_START -->
       <a href="https://fred-codecrafts.github.io">
-        <img src="./assets/donut-glitched.svg" width="100%" alt="Uncalibrated 3D Core" />
+        <img src="./assets/donut-glitched.gif" width="100%" alt="Off-axis spinning ASCII donut" />
       </a>
       <br />
       <sub><code>CORE_AXIS: DRIFTING // ERR_0x03</code></sub>
