@@ -84,6 +84,8 @@
       </a>
       <br />
       <sub><code>CORE_AXIS: DRIFTING // ERR_0x03</code></sub>
+      <br />
+      <img src="./assets/parrot-live.gif" width="88" alt="Animated parrot flapping its wings" />
       <!-- BUG_STATE:DONUT_END -->
     </td>
   </tr>
