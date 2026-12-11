@@ -104,7 +104,7 @@
         <img src="./assets/calendar-3d.svg" alt="3D Commit Calendar" width="100%" />
       </td>
       <td width="54%" valign="top" align="center">
-        <img src="./assets/projects-chart.svg" alt="Most Active Projects" width="100%" />
+        <img src="./assets/projects-chart.svg" alt="Project Activity (commits in the last 90 days)" width="100%" />
         <br />
         <img src="./assets/languages.svg" alt="Most Used Languages" width="100%" />
       </td>

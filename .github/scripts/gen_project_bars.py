@@ -1,4 +1,5 @@
 import os
+from datetime import datetime, timedelta, timezone
 from html import escape
 
 import requests
@@ -28,7 +29,7 @@ def fetch_repositories():
     params = {
         "per_page": 100,
         "affiliation": "owner,collaborator,organization_member",
-        "visibility": "public",
+        "visibility": "all",
         "sort": "updated",
     }
     while url:
@@ -44,10 +45,55 @@ def fetch_repositories():
     return [
         repo
         for repo in repos
-        if not repo.get("private")
-        and not repo.get("fork")
+        if not repo.get("fork")
+        and (
+            not repo.get("private")
+            or (repo.get("owner") or {}).get("login", "").lower() == USER.lower()
+        )
         and (repo.get("full_name") or "").lower() != PROFILE_REPOSITORY
     ]
+
+
+def fetch_project_activity(repos, since):
+    projects = []
+    for repo in repos:
+        full_name = repo.get("full_name")
+        if not full_name:
+            raise RuntimeError("GitHub repository data is missing a full name.")
+
+        url = f"{API_ROOT}/repos/{full_name}/commits"
+        params = {"author": USER, "since": since, "per_page": 100}
+        commit_count = 0
+        latest_commit = None
+        while url:
+            response = requests.get(url, headers=HEADERS, params=params, timeout=30)
+            response.raise_for_status()
+            page = response.json()
+            if not isinstance(page, list):
+                raise RuntimeError(f"GitHub returned invalid commit data for {full_name}.")
+
+            for commit in page:
+                commit_data = commit.get("commit") if isinstance(commit, dict) else None
+                committer = commit_data.get("committer") if isinstance(commit_data, dict) else None
+                commit_date = committer.get("date") if isinstance(committer, dict) else None
+                if not isinstance(commit_date, str):
+                    raise RuntimeError(f"GitHub returned a commit without a date for {full_name}.")
+                commit_count += 1
+                if latest_commit is None or commit_date > latest_commit:
+                    latest_commit = commit_date
+
+            url = response.links.get("next", {}).get("url")
+            params = None
+
+        if commit_count:
+            count_label = "commit" if commit_count == 1 else "commits"
+            detail = f"{commit_count} {count_label}"
+            if repo.get("private"):
+                detail += " · Private"
+            projects.append((repo.get("name") or full_name, commit_count, latest_commit, detail))
+
+    projects.sort(key=lambda project: (project[1], project[2]), reverse=True)
+    return [(name, count, detail) for name, count, _, detail in projects[:4]]
 
 
 def fetch_language_totals(repos):
@@ -106,15 +152,8 @@ def make_chart(title, entries, empty_message):
 
 def main():
     repos = fetch_repositories()
-    projects = sorted(
-        (
-            (repo["name"], int(repo.get("size") or 0), repo.get("language") or "Code")
-            for repo in repos
-            if int(repo.get("size") or 0) > 0
-        ),
-        key=lambda project: project[1],
-        reverse=True,
-    )[:4]
+    since = (datetime.now(timezone.utc) - timedelta(days=90)).isoformat()
+    projects = fetch_project_activity(repos, since)
     languages = sorted(
         (
             (language, byte_count, language)
@@ -126,7 +165,7 @@ def main():
 
     os.makedirs("assets", exist_ok=True)
     with open("assets/projects-chart.svg", "w", encoding="utf-8") as file:
-        file.write(make_chart("Most Active Projects", projects, "No public projects found"))
+        file.write(make_chart("Project Activity (Last 90 Days)", projects, "No recent commits found"))
     with open("assets/languages.svg", "w", encoding="utf-8") as file:
         file.write(make_chart("Most Used Languages", languages, "No public language data found"))
 

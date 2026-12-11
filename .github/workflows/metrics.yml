@@ -35,7 +35,7 @@ jobs:
           plugin_isocalendar: yes
           plugin_isocalendar_duration: half-year
 
-      # Generate the charts from repository metadata instead of push activity.
+      # Generate activity and language charts from repository data.
       - name: Generate Project and Language Charts
         env:
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
