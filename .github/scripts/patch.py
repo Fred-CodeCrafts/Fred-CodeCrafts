@@ -2,6 +2,7 @@ import json
 import os
 import re
 from datetime import datetime, timezone
+from uuid import uuid4
 
 title = os.environ.get("ISSUE_TITLE", "").strip()
 author = os.environ.get("ISSUE_AUTHOR", "visitor").strip()
@@ -128,4 +129,26 @@ elif lower_title.startswith("fix 3/3:"):
 
 else:
     reply = (
-        f"Hey @{
+        f"Hey @{author}! To start the repair, open an issue titled "
+        f"`FIX 1/3: stack-logo` using the broken badge link in the README."
+    )
+
+if changed == "true":
+    with open("README.md", "w", encoding="utf-8") as f:
+        f.write(readme)
+    with open("state.json", "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=2)
+        f.write("\n")
+
+output_path = os.environ.get("GITHUB_OUTPUT")
+if not output_path:
+    raise RuntimeError("GITHUB_OUTPUT is required to return the issue workflow result.")
+
+delimiter = f"PATCH_REPLY_{uuid4().hex}"
+while delimiter in reply:
+    delimiter = f"PATCH_REPLY_{uuid4().hex}"
+
+with open(output_path, "a", encoding="utf-8") as output:
+    output.write(f"changed={changed}\n")
+    output.write(f"new_stage={state['stage']}\n")
+    output.write(f"reply<<{delimiter}\n{reply}\n{delimiter}\n")

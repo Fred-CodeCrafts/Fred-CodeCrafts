@@ -115,6 +115,8 @@
 ---
 
 #### 🛠️ Page Repair Crew
+<sub>I'm still building the bug hunt — more bugs coming soon.</sub>
+
 <!-- BUG_STATE:SOLVERS_START -->
 | Solver | Stage Patched | Timestamp (UTC) |
 | :--- | :--- | :--- |
