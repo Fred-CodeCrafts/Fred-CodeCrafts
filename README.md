@@ -72,7 +72,7 @@
       </p>
       <!-- BUG_STATE:STATUS_START -->
       <blockquote>
-        <b>⚠️ Bug 1/3 Detected:</b> One of my stack logos failed to render.<br />
+        <b>⚠️ Bug 1/3 Detected:</b><br />
         Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">open an issue here</a>) to patch it.
       </blockquote>
       <!-- BUG_STATE:STATUS_END -->
