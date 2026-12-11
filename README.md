@@ -4,14 +4,12 @@
      ========================================================= -->
 
 <div align="center">
-
   <!-- BUG_STATE:QUOTE_START -->
   <h3>
     <i>"⠨⠞⠨⠓⠨⠑ ⠨⠃⠨⠑⠨⠎⠨⠞ ⠨⠺⠨⠁⠨⠽ ⠨⠞⠨⠕ ⠨⠏⠨⠗⠨⠑⠨⠙⠨⠊⠨⠉⠨⠞ ⠨⠞⠨⠓⠨⠑ ⠨⠋⠨⠥⠨⠞⠨⠥⠨⠗⠨⠑ ⠨⠊⠨⠎ ⠨⠞⠨⠕ ⠨⠊⠨⠝⠨⠧⠨⠑⠨⠝⠨⠞ ⠨⠊⠨⠞."</i>
   </h3>
   <sub>— <code>[AUTHOR_ENCODING_ERROR: check sidebar orgs & .keys]</code></sub>
   <!-- BUG_STATE:QUOTE_END -->
-
 </div>
 
 ---
@@ -19,28 +17,59 @@
 <table>
   <tr>
     <td width="58%" valign="top">
-      <h3>Hey, my name's Frederick 👋</h3>
+      <<h3>Hey, I'm Frederick 👋</h3>
       <p>
-        I'm a programmer from time to time, and a different person in others — simply enjoying things that make me happy.
+        I write code from time to time. On this page, I hold the keys — outside of it, I'm  fixing someone's broken container (╯°□°）
       </p>
       <p>
-        On this page, I'm the king. 👑<br />
-        ...except there's an error in this page. Can you help me fix it?
+        <b>Fun fact:</b> I know the Skyler White meme by heart
       </p>
-
+      <details>
+        <summary><sub>📜 <i>Proof (click at your own risk)</i></sub></summary>
+        <blockquote>
+          <sub>
+            <b>Jesse:</b> Whoa, whoa, whoa! Hey, hey, hey! This is private property!<br />
+            <b>Skyler:</b> Just a minute, I— I wanna talk to you.<br />
+            <b>Jesse:</b> Nope! Nope! Not interested. Come on!<br />
+            <i>[Jesse grabs Skyler, trying to drag her out of his house.]</i><br />
+            <b>Skyler:</b> Hey, don't touch me! Do not touch me!<br />
+            <b>Jesse:</b> All right, all right! Look! Not touching you, okay? Not touching. Look, lady. Whatever you're selling, I ain't buying, yo.<br />
+            <b>Skyler:</b> Well, my name is Skyler White, yo. My husband is Walter White, yo. Uh-huh. He told me everything.<br />
+            <b>Jesse:</b> Seriously?<br />
+            <b>Skyler:</b> That's right. And just so you know, my brother-in-law is a DEA agent, and I will not hesitate to call him. Not if I have to. Understood? This is your one and only warning. Do not sell marijuana to my husband.<br />
+            <b>Jesse:</b> Okay?<br />
+            <b>Skyler:</b> I mean it. Don't call our house again. You stay away from him, or you will be one sorry individual. You get me?<br />
+            <b>Jesse:</b> I— I, uh, think so, yeah. Um, no more marijuana.<br />
+            <b>Skyler:</b> Mm-hm.<br />
+            <b>Jesse:</b> I can— I can dig it.<br />
+            <b>Skyler:</b> You can dig it. Wonderful.
+          </sub>
+        </blockquote>
+      </details>
+      <p>
+        Oh..<br />
+        ...also there's an error in this page.
+        Can you help me fix it?
+      </p>
       <h4>Tech Stack</h4>
       <p>
         <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" />
         <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
         <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+        <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white" alt="C#" />
+        <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
+        <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+        <br />
+        <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel" />
+        <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
         <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS" />
+        <img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus" />
         <!-- BUG_STATE:STACK_START -->
         <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">
           <img src="./assets/stack-broken.svg" alt="ERR_404: Broken Stack Logo" />
         </a>
         <!-- BUG_STATE:STACK_END -->
       </p>
-
       <!-- BUG_STATE:STATUS_START -->
       <blockquote>
         <b>⚠️ Bug 1/3 Detected:</b> One of my stack logos failed to render.<br />
@@ -48,7 +77,6 @@
       </blockquote>
       <!-- BUG_STATE:STATUS_END -->
     </td>
-
     <td width="42%" valign="top" align="center">
       <!-- BUG_STATE:DONUT_START -->
       <a href="https://fred-codecrafts.github.io">
@@ -65,7 +93,6 @@
 
 <details>
   <summary><b>📊 System Telemetry & Metrics</b></summary>
-  <br />
   <p align="center">
     <img src="./assets/metrics.svg" alt="GitHub Metrics" width="100%" />
   </p>
