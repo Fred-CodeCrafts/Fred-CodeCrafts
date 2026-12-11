@@ -1,0 +1,56 @@
+name: Bug Hunt State Machine
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  process_patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repo
+        uses: actions/checkout@v4
+
+      - name: Run patch validator & update README
+        id: patch
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          STAGE2_ANSWER: ${{ secrets.STAGE2_ANSWER }}
+          STAGE2_QUOTE_HTML: ${{ secrets.STAGE2_QUOTE_HTML }}
+          STAGE3_ANSWER: ${{ secrets.STAGE3_ANSWER }}
+          FINAL_REWARD_URL: ${{ secrets.FINAL_REWARD_URL }}
+        run: python3 .github/scripts/patch.py
+
+      - name: Commit updated README & state
+        if: steps.patch.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md state.json
+          git commit -m "fix(profile): stage ${{ steps.patch.outputs.new_stage }} patched by @${{ github.event.issue.user.login }}"
+          git push
+
+      - name: Reply to solver & close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const reply = process.env.REPLY_BODY;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: reply
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });
+        env:
+          REPLY_BODY: ${{ steps.patch.outputs.reply }}
