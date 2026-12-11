@@ -65,17 +65,16 @@
         <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS" />
         <img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus" />
         <!-- BUG_STATE:STACK_START -->
-        <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">
-          <img src="./assets/stack-broken.svg" alt="ERR_404: Broken Stack Logo" />
-        </a>
-        <!-- BUG_STATE:STACK_END -->
+<img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />
+<!-- BUG_STATE:STACK_END -->
       </p>
       <!-- BUG_STATE:STATUS_START -->
-      <blockquote>
-        <b>⚠️ Bug 1/3 Detected:</b><br />
-        Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">open an issue here</a>).
-      </blockquote>
-      <!-- BUG_STATE:STATUS_END -->
+<blockquote>
+  <b>✅ Nice going, @Fred-CodeCrafts!</b> You patched the Docker logo.<br />
+  <b>⚠️ Bug 2/3 Detected:</b> My intro quote at the top is still scrambled.<br />
+  <i>Hint: Check my sidebar Organizations & <code>github.com/Fred-CodeCrafts.keys</code> to decode who said it, then <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BREPLACE_WITH_AUTHOR_NAME%5D&body=Found+the+quote+author!">submit Fix 2/3 here</a>.</i>
+</blockquote>
+<!-- BUG_STATE:STATUS_END -->
     </td>
     <td width="42%" valign="top" align="center">
       <!-- BUG_STATE:DONUT_START -->
@@ -119,5 +118,5 @@
 <!-- BUG_STATE:SOLVERS_START -->
 | Solver | Stage Patched | Timestamp (UTC) |
 | :--- | :--- | :--- |
-| *No one yet — be the first to fix Bug 1/3!* | — | — |
+| @Fred-CodeCrafts | Bug 1/3 (`stack-logo`) | 2026-12-11 17:17 UTC |
 <!-- BUG_STATE:SOLVERS_END -->
