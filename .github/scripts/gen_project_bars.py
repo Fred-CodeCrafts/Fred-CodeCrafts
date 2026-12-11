@@ -103,6 +103,8 @@ def fetch_project_activity(repos, since):
 def fetch_language_totals(repos):
     totals = {}
     for repo in repos:
+        if repo.get("private"):
+            continue
         language_url = repo.get("languages_url")
         if not language_url:
             raise RuntimeError(f"Repository {repo.get('full_name', '(unknown)')} has no languages URL.")
