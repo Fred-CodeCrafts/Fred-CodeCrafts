@@ -94,7 +94,7 @@ elif normalized_title.startswith("fix 2/3:"):
         readme = replace_block(readme, "DONUT_HINT", """<br />
 <sub>
   ⚠️ <b>Bug 3/3 answer format:</b> <code>[x:y:z:w]</code>.
-  <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue with that format in the title.</a>
+  <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue.</a>
 </sub>""")
         readme = log_solver(readme, author, "Bug 2/3 (`intro-quote`)", now)
 

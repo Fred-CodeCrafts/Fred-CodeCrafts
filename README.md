@@ -84,7 +84,7 @@
       <br />
       <sub>
         Bug 3/3 answer format: <code>[x:y:z:w]</code>.
-        <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue with that format in the title.</a>
+        <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue.</a>
       </sub>
       <!-- BUG_STATE:DONUT_HINT_END -->
       <br />
