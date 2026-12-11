@@ -67,6 +67,10 @@ def fetch_project_activity(repos, since):
         latest_commit = None
         while url:
             response = requests.get(url, headers=HEADERS, params=params, timeout=30)
+            if response.status_code == 409:
+                error = response.json()
+                if isinstance(error, dict) and error.get("message") == "Git Repository is empty.":
+                    break
             response.raise_for_status()
             page = response.json()
             if not isinstance(page, list):
