@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
+
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
@@ -26,36 +30,25 @@ jobs:
           config_padding: 0
           notices: no
           base: ""
+          output_action: none
+          plugins_errors_fatal: yes
           plugin_isocalendar: yes
           plugin_isocalendar_duration: half-year
 
-      # 2. Bottom-Right Card: Top Languages Bar Only
-      - uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: Fred-CodeCrafts
-          template: classic
-          filename: assets/languages.svg
-          config_output: svg
-          config_timezone: Asia/Jakarta
-          config_padding: 0
-          notices: no
-          base: ""
-          repositories_affiliations: owner, collaborator, organization_member
-          plugin_languages: yes
-          plugin_languages_sections: most-used
-          plugin_languages_limit: 8
-          plugin_languages_indepth: yes
-
-      # 3. Top-Right Card: Top Projects Bar Chart
-      - name: Generate Top Projects Bar Chart
+      # Generate the charts from repository metadata instead of push activity.
+      - name: Generate Project and Language Charts
         env:
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
         run: |
-          pip install requests
+          python -m pip install requests
+          sudo cp /metrics_renders/assets/calendar-3d.svg assets/calendar-3d.svg
           python3 .github/scripts/gen_project_bars.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/projects-chart.svg assets/calendar-3d.svg assets/languages.svg
-          git diff --cached --quiet || git commit -m "chore(telemetry): update 3D calendar, projects, and languages"
-          git push
+          git add -- assets/projects-chart.svg assets/languages.svg assets/calendar-3d.svg
+          if git diff --cached --quiet; then
+            echo "Telemetry assets are unchanged."
+            exit 0
+          fi
+          git commit -m "chore(telemetry): update calendar, projects, and languages"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

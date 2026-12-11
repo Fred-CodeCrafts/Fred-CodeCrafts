@@ -51,7 +51,8 @@
         ...also there's an error in this page.
         Can you help me fix it?
       </p>
-      <h4>Tech Stack</h4>
+      <hr />
+      <h4>🛠️ Tech Stack</h4>
       <p>
         <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" />
         <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
@@ -99,10 +100,10 @@
   <summary><b>📊 System Telemetry & Activity</b></summary>
   <table>
     <tr>
-      <td width="46%" valign="middle" align="center">
+      <td width="46%" valign="top" align="center">
         <img src="./assets/calendar-3d.svg" alt="3D Commit Calendar" width="100%" />
       </td>
-      <td width="54%" valign="middle" align="center">
+      <td width="54%" valign="top" align="center">
         <img src="./assets/projects-chart.svg" alt="Most Active Projects" width="100%" />
         <br />
         <img src="./assets/languages.svg" alt="Most Used Languages" width="100%" />
