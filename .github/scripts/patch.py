@@ -72,11 +72,29 @@ elif lower_title.startswith("fix 2/3:"):
     elif not STAGE2_ANSWER:
         raise RuntimeError("STAGE2_ANSWER must be configured to validate Bug 2 submissions.")
     elif lower_title.split("fix 2/3:", 1)[1].strip() == STAGE2_ANSWER:
-        close_issue = "false"
+        state["stage"] = 2
+        state["last_solver"] = author
+        state["updated_at"] = now
+
+        readme = replace_block(
+            readme,
+            "QUOTE",
+            '<i>"He loves her too early / She loved him too late."</i>',
+        )
+        readme = replace_block(readme, "QUOTE_HINT", "")
+        readme = replace_block(readme, "STATUS", f"""<blockquote>
+  <b>✅ Quote decoded by @{author}!</b><br />
+  <b>⚠️ Bug 3/3 Detected:</b> One last glitch — the 3D core on the right is still drifting off-axis.<br />
+  <i>Hint: Click the spinning donut to visit my site and find the calibration token, then <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5BCALIBRATION_TOKEN%5D&body=Core+calibrated!">submit Fix 3/3 here</a>.</i>
+</blockquote>""")
+        readme = log_solver(readme, author, "Bug 2/3 (`intro-quote`)", now)
+
+        changed = "true"
         reply = (
-            f"Sorry @{author}, the patch for Bug 2/3 is still in progress. "
-            f"I've left this issue open so the decoded text can be reviewed when the patch is ready. "
-            f"Thanks for your patience!"
+            f"Spot on, @{author}! 🙌 The quote is decoded and Bug 2/3 is patched.\n\n"
+            f"### 🔍 Final Boss: Bug 3/3\n"
+            f"The **3D core** on the right is still drifting off-axis. Click the spinning donut, "
+            f"find the calibration token on my site, then open **Fix 3/3**!"
         )
     else:
         reply = (

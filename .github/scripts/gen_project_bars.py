@@ -173,7 +173,7 @@ def main():
     with open("assets/projects-chart.svg", "w", encoding="utf-8") as file:
         file.write(make_chart("Project Activity (Last 90 Days)", projects, "No recent commits found"))
     with open("assets/languages.svg", "w", encoding="utf-8") as file:
-        file.write(make_chart("Most Used Languages", languages, "No public language data found"))
+        file.write(make_chart("Most Used Languages (Public Repos)", languages, "No public language data found"))
 
 
 if __name__ == "__main__":

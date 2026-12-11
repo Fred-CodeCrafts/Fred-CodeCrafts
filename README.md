@@ -108,7 +108,7 @@
       <td width="54%" valign="top" align="center">
         <img src="./assets/projects-chart.svg" alt="Project Activity (commits in the last 90 days)" width="100%" />
         <br />
-        <img src="./assets/languages.svg" alt="Most Used Languages" width="100%" />
+        <img src="./assets/languages.svg" alt="Most Used Languages (Public Repositories Only)" width="100%" />
       </td>
     </tr>
   </table>
