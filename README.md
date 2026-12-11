@@ -9,6 +9,7 @@
     <i>"⠨⠶⠠⠓⠑ ⠇⠕⠧⠑⠎ ⠓⠑⠗ ⠞⠕⠕ ⠑⠁⠗⠇⠽ ⠌ ⠠⠎⠓⠑ ⠇⠕⠧⠑⠙ ⠓⠊⠍ ⠞⠕⠕ ⠇⠁⠞⠑⠲⠨⠄"</i>
   </h3>
   <!-- BUG_STATE:QUOTE_END -->
+  <!-- BUG_STATE:QUOTE_HINT_START --><!-- BUG_STATE:QUOTE_HINT_END -->
 </div>
 
 ---
@@ -65,7 +66,7 @@
         <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS" />
         <img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus" />
         <!-- BUG_STATE:STACK_START -->
-        <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">
+        <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+bro%2C+your+logo+should+be+a+Docker+logo+right+here.+Fixed+it+for+ya+%28%E2%8C%90%E2%96%A0_%E2%96%A0%29">
           <img src="./assets/stack-broken.svg" alt="ERR_404: Broken Stack Logo" />
         </a>
         <!-- BUG_STATE:STACK_END -->
@@ -73,7 +74,7 @@
       <!-- BUG_STATE:STATUS_START -->
       <blockquote>
         <b>⚠️ Bug 1/3 Detected:</b><br />
-        Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">open an issue here</a>).
+        Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+bro%2C+your+logo+should+be+a+Docker+logo+right+here.+Fixed+it+for+ya+%28%E2%8C%90%E2%96%A0_%E2%96%A0%29">open an issue here</a>).
       </blockquote>
       <!-- BUG_STATE:STATUS_END -->
     </td>

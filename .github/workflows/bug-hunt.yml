@@ -21,7 +21,6 @@ jobs:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           STAGE2_ANSWER: ${{ secrets.STAGE2_ANSWER }}
-          STAGE2_QUOTE_HTML: ${{ secrets.STAGE2_QUOTE_HTML }}
           STAGE3_ANSWER: ${{ secrets.STAGE3_ANSWER }}
           FINAL_REWARD_URL: ${{ secrets.FINAL_REWARD_URL }}
         run: python3 .github/scripts/patch.py
@@ -35,7 +34,7 @@ jobs:
           git commit -m "fix(profile): stage ${{ steps.patch.outputs.new_stage }} patched by @${{ github.event.issue.user.login }}"
           git push
 
-      - name: Reply to solver & close issue
+      - name: Reply to solver & close issue when appropriate
         uses: actions/github-script@v7
         with:
           script: |
@@ -46,11 +45,14 @@ jobs:
               issue_number: context.issue.number,
               body: reply
             });
-            await github.rest.issues.update({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              state: 'closed'
-            });
+            if (process.env.CLOSE_ISSUE === 'true') {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                state: 'closed'
+              });
+            }
         env:
           REPLY_BODY: ${{ steps.patch.outputs.reply }}
+          CLOSE_ISSUE: ${{ steps.patch.outputs.close_issue }}

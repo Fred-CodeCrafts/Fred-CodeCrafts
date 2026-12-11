@@ -10,7 +10,6 @@ now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 # Secrets injected securely from GitHub Actions
 STAGE2_ANSWER = os.environ.get("STAGE2_ANSWER", "").strip().lower()
-STAGE2_QUOTE_HTML = os.environ.get("STAGE2_QUOTE_HTML", "").strip()
 STAGE3_ANSWER = os.environ.get("STAGE3_ANSWER", "").strip().lower()
 FINAL_REWARD_URL = os.environ.get("FINAL_REWARD_URL", "").strip()
 
@@ -32,6 +31,7 @@ def log_solver(text, solver, stage_label, timestamp):
     return text.replace("<!-- BUG_STATE:SOLVERS_END -->", f"{row}\n<!-- BUG_STATE:SOLVERS_END -->")
 
 changed = "false"
+close_issue = "true"
 reply = ""
 lower_title = title.lower()
 
@@ -46,10 +46,12 @@ if lower_title == "fix 1/3: stack-logo":
 
         readme = replace_block(readme, "STACK", '<img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />')
         readme = replace_block(readme, "STATUS", f"""<blockquote>
-  <b>✅ Nice going, @{author}!</b> You patched the Docker logo.<br />
-  <b>⚠️ Bug 2/3 Detected:</b> My intro quote at the top is still scrambled.<br />
-  <i>Hint: Check my sidebar Organizations & <code>github.com/Fred-CodeCrafts.keys</code> to decode who said it, then <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BREPLACE_WITH_AUTHOR_NAME%5D&body=Found+the+quote+author!">submit Fix 2/3 here</a>.</i>
+  <b>✅ Nice going, @{author}!</b> You patched the Docker logo.
 </blockquote>""")
+        readme = replace_block(readme, "QUOTE_HINT", """<sub>
+  Bug 2/3: Decode the text, then
+  <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.
+</sub>""")
         readme = log_solver(readme, author, "Bug 1/3 (`stack-logo`)", now)
 
         changed = "true"
@@ -62,35 +64,25 @@ if lower_title == "fix 1/3: stack-logo":
 
 # --- STAGE 1 -> 2: INTRO QUOTE ---
 elif lower_title.startswith("fix 2/3:"):
-    submitted = lower_title.split("fix 2/3:", 1)[1].strip()
     # Hey, I see you trying to skip ahead. Finish Bug 1 first!
     if state["stage"] < 1:
         reply = f"Hold up @{author}! You need to fix **Bug 1/3** (`stack-logo`) before patching Bug 2/3."
     elif state["stage"] >= 2:
         reply = f"Hey @{author}! Bug 2/3 is already patched — check the profile README for **Bug 3/3**!"
-    # Nice guess, but only the real answer gets you through this gate.
-    elif STAGE2_ANSWER and submitted == STAGE2_ANSWER:
-        state["stage"] = 2
-        state["last_solver"] = author
-        state["updated_at"] = now
-
-        readme = replace_block(readme, "QUOTE", STAGE2_QUOTE_HTML)
-        readme = replace_block(readme, "STATUS", f"""<blockquote>
-  <b>✅ Quote restored by @{author}!</b><br />
-  <b>⚠️ Bug 3/3 Detected:</b> One last glitch — the 3D core on the right is still drifting off-axis.<br />
-  <i>Hint: Click the spinning donut to visit my site and find the calibration token, then <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5BCALIBRATION_TOKEN%5D&body=Core+calibrated!">submit Fix 3/3 here</a>.</i>
-</blockquote>""")
-        readme = log_solver(readme, author, "Bug 2/3 (`intro-quote`)", now)
-
-        changed = "true"
+    elif not STAGE2_ANSWER:
+        raise RuntimeError("STAGE2_ANSWER must be configured to validate Bug 2 submissions.")
+    elif lower_title.split("fix 2/3:", 1)[1].strip() == STAGE2_ANSWER:
+        close_issue = "false"
         reply = (
-            f"Spot on, @{author}! 🙌 My intro quote is back to normal.\n\n"
-            f"### 🔍 Final Boss: Bug 3/3\n"
-            f"Only one thing left broken: the **3D core** on the right is drifting off-axis.\n"
-            f"Open the site linked by the spinning donut to grab the calibration token, then open **Fix 3/3**!"
+            f"Sorry @{author}, the patch for Bug 2/3 is still in progress. "
+            f"I've left this issue open so the decoded text can be reviewed when the patch is ready. "
+            f"Thanks for your patience!"
         )
     else:
-        reply = f"Not quite, @{author}! That doesn't match the quote author. Check `github.com/Fred-CodeCrafts.keys` and my sidebar Organizations for clues."
+        reply = (
+            f"That decoded text doesn't look right, @{author}. "
+            f"Please double-check it and open a new Bug 2/3 issue with your answer in the title."
+        )
 
 # --- STAGE 2 -> 3: 3D CORE CALIBRATION ---
 elif lower_title.startswith("fix 3/3:"):
@@ -151,4 +143,5 @@ while delimiter in reply:
 with open(output_path, "a", encoding="utf-8") as output:
     output.write(f"changed={changed}\n")
     output.write(f"new_stage={state['stage']}\n")
+    output.write(f"close_issue={close_issue}\n")
     output.write(f"reply<<{delimiter}\n{reply}\n{delimiter}\n")
