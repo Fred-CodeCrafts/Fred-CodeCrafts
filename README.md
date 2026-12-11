@@ -11,7 +11,7 @@
   <!-- BUG_STATE:QUOTE_END -->
   <!-- BUG_STATE:QUOTE_HINT_START -->
   <sub>
-    Bug 2/3: Decode the text, then
+    ⚠️ Bug 2/3: Decode the text, then
     <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.
   </sub>
   <!-- BUG_STATE:QUOTE_HINT_END -->

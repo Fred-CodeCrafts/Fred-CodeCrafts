@@ -49,7 +49,7 @@ if lower_title == "fix 1/3: stack-logo":
   <b>✅ Nice going, @{author}!</b> You patched the Docker logo.
 </blockquote>""")
         readme = replace_block(readme, "QUOTE_HINT", """<sub>
-  Bug 2/3: Decode the text, then
+  ⚠️ Bug 2/3: Decode the text, then
   <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.
 </sub>""")
         readme = log_solver(readme, author, "Bug 1/3 (`stack-logo`)", now)
