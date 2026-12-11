@@ -22,7 +22,6 @@ jobs:
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           STAGE2_ANSWER: ${{ secrets.STAGE2_ANSWER }}
           STAGE3_ANSWER: ${{ secrets.STAGE3_ANSWER }}
-          FINAL_REWARD_URL: ${{ secrets.FINAL_REWARD_URL }}
         run: python3 .github/scripts/patch.py
 
       - name: Commit updated README & state

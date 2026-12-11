@@ -11,7 +11,6 @@ now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 # Secrets injected securely from GitHub Actions
 STAGE2_ANSWER = os.environ.get("STAGE2_ANSWER", "").strip().lower()
 STAGE3_ANSWER = os.environ.get("STAGE3_ANSWER", "").strip().lower()
-FINAL_REWARD_URL = os.environ.get("FINAL_REWARD_URL", "").strip()
 
 with open("state.json", "r", encoding="utf-8") as f:
     state = json.load(f)
@@ -30,13 +29,20 @@ def log_solver(text, solver, stage_label, timestamp):
         return replace_block(text, "SOLVERS", header + row)
     return text.replace("<!-- BUG_STATE:SOLVERS_END -->", f"{row}\n<!-- BUG_STATE:SOLVERS_END -->")
 
+def strip_answer_brackets(value):
+    value = value.strip()
+    if value.startswith("[") and value.endswith("]"):
+        return value[1:-1].strip()
+    return value
+
 changed = "false"
 close_issue = "true"
 reply = ""
 lower_title = title.lower()
+normalized_title = strip_answer_brackets(lower_title)
 
 # --- STAGE 0 -> 1: STACK LOGO ---
-if lower_title == "fix 1/3: stack-logo":
+if normalized_title == "fix 1/3: stack-logo":
     if state["stage"] >= 1:
         reply = f"Hey @{author}! Bug 1/3 is already patched. Check the profile README for **Bug 2/3**!"
     else:
@@ -46,24 +52,26 @@ if lower_title == "fix 1/3: stack-logo":
 
         readme = replace_block(readme, "STACK", '<img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />')
         readme = replace_block(readme, "STATUS", f"""<blockquote>
-  <b>✅ Nice going, @{author}!</b> You patched the Docker logo.
+  <b>✅ Bug 1/3 submitted by @{author}!</b><br />
+  No code changes were needed — submitting the issue patched the Docker logo.
 </blockquote>""")
         readme = replace_block(readme, "QUOTE_HINT", """<sub>
-  ⚠️ Bug 2/3: Decode the text, then
+  ⚠️ Bug 2/3: Decode the quote; no code changes are needed. Just submit an issue with your answer in brackets:
   <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.
 </sub>""")
+        readme = replace_block(readme, "DONUT_HINT", "")
         readme = log_solver(readme, author, "Bug 1/3 (`stack-logo`)", now)
 
         changed = "true"
         reply = (
-            f"Nice going, @{author}! 🎉 You patched **Bug 1/3** (`Docker` logo restored).\n\n"
+            f"Nice going, @{author}! 🎉 **Bug 1/3** is patched automatically when you submit the issue; no code changes were needed.\n\n"
             f"### 🔍 Next up: Bug 2/3\n"
             f"Refresh my profile — the stack logo is fixed, **but my intro quote is still scrambled**.\n"
-            f"Inspect my **sidebar Organizations** and `https://github.com/Fred-CodeCrafts.keys` to find the author, then open **Fix 2/3**!"
+            f"Inspect my **sidebar Organizations** and `https://github.com/Fred-CodeCrafts.keys` to find the author, decode the quote, then submit an issue with the answer in brackets. No code changes are needed."
         )
 
 # --- STAGE 1 -> 2: INTRO QUOTE ---
-elif lower_title.startswith("fix 2/3:"):
+elif normalized_title.startswith("fix 2/3:"):
     # Hey, I see you trying to skip ahead. Finish Bug 1 first!
     if state["stage"] < 1:
         reply = f"Hold up @{author}! You need to fix **Bug 1/3** (`stack-logo`) before patching Bug 2/3."
@@ -71,7 +79,7 @@ elif lower_title.startswith("fix 2/3:"):
         reply = f"Hey @{author}! Bug 2/3 is already patched — check the profile README for **Bug 3/3**!"
     elif not STAGE2_ANSWER:
         raise RuntimeError("STAGE2_ANSWER must be configured to validate Bug 2 submissions.")
-    elif lower_title.split("fix 2/3:", 1)[1].strip() == STAGE2_ANSWER:
+    elif strip_answer_brackets(normalized_title.split("fix 2/3:", 1)[1]) == STAGE2_ANSWER:
         state["stage"] = 2
         state["last_solver"] = author
         state["updated_at"] = now
@@ -82,19 +90,19 @@ elif lower_title.startswith("fix 2/3:"):
             '<i>"He loves her too early / She loved him too late."</i>',
         )
         readme = replace_block(readme, "QUOTE_HINT", "")
-        readme = replace_block(readme, "STATUS", f"""<blockquote>
-  <b>✅ Quote decoded by @{author}!</b><br />
-  <b>⚠️ Bug 3/3 Detected:</b> One last glitch — the 3D core on the right is still drifting off-axis.<br />
-  <i>Hint: Click the spinning donut to visit my site and find the calibration token, then <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5BCALIBRATION_TOKEN%5D&body=Core+calibrated!">submit Fix 3/3 here</a>.</i>
-</blockquote>""")
+        readme = replace_block(readme, "STATUS", f"<sub>✅ Quote decoded by @{author}!</sub>")
+        readme = replace_block(readme, "DONUT_HINT", """<br />
+<sub>
+  ⚠️ <b>Bug 3/3 answer format:</b> <code>[x:y:z:w]</code>.
+  <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue with that format in the title.</a>
+</sub>""")
         readme = log_solver(readme, author, "Bug 2/3 (`intro-quote`)", now)
 
         changed = "true"
         reply = (
             f"Spot on, @{author}! 🙌 The quote is decoded and Bug 2/3 is patched.\n\n"
             f"### 🔍 Final Boss: Bug 3/3\n"
-            f"The **3D core** on the right is still drifting off-axis. Click the spinning donut, "
-            f"find the calibration token on my site, then open **Fix 3/3**!"
+            f"Submit an issue titled `FIX 3/3: [x:y:z:w]` using the answer's four-part format."
         )
     else:
         reply = (
@@ -102,46 +110,59 @@ elif lower_title.startswith("fix 2/3:"):
             f"Please double-check it and open a new Bug 2/3 issue with your answer in the title."
         )
 
-# --- STAGE 2 -> 3: 3D CORE CALIBRATION ---
-elif lower_title.startswith("fix 3/3:"):
-    submitted = lower_title.split("fix 3/3:", 1)[1].strip()
-    # I know what you're doing—no jumping to the final boss before Bug 2!
+# --- STAGE 2 -> 3: SOURCE HOLES ---
+elif normalized_title.startswith("fix 3/3:"):
+    submitted = strip_answer_brackets(normalized_title.split("fix 3/3:", 1)[1])
     if state["stage"] < 2:
         reply = f"Whoa @{author} — fix **Bug {state['stage'] + 1}/3** first before jumping to Bug 3/3!"
     elif state["stage"] >= 3:
         reply = f"The page is already 100% restored, @{author}! Stay tuned for the next reset."
-    # Still guessing? You'll need to find the actual calibration token.
-    elif STAGE3_ANSWER and submitted == STAGE3_ANSWER:
+    elif not STAGE3_ANSWER:
+        raise RuntimeError("STAGE3_ANSWER must be configured to validate Bug 3 submissions.")
+    elif submitted == STAGE3_ANSWER:
         state["stage"] = 3
         state["last_solver"] = author
         state["updated_at"] = now
 
-        readme = replace_block(readme, "DONUT", """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-calibrated.gif?plain=1">
-  <img src="./assets/donut-calibrated.gif" width="100%" alt="Calibrated spinning ASCII donut" />
+        readme = replace_block(readme, "DONUT", """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-glitched.gif?plain=1">
+  <img src="./assets/donut-glitched.gif" width="100%" alt="Spinning ASCII donut" />
 </a>
 <br />
-<sub><code>CORE_AXIS: LOCKED // 100% OPERATIONAL</code></sub>""")
+<sub><code>BUG HUNT COMPLETE // 3/3 FOUND</code></sub>""")
+        readme = replace_block(readme, "DONUT_HINT", "")
         readme = replace_block(readme, "STATUS", f"""<blockquote>
-  <b>👑 Page 100% Restored by @{author}!</b><br />
-  All systems nominal. Thanks for fixing my profile — you've earned a spot in the Repair Crew below.
+  <b>🎉 All 3 bugs found by @{author}!</b><br />
+  You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
 </blockquote>""")
-        readme = log_solver(readme, author, "Bug 3/3 (`core-calibration` 🏆)", now)
+        readme = log_solver(readme, author, "Bug 3/3 (`source-holes` 🏆)", now)
 
         changed = "true"
         reply = (
-            f"🏆 **GG, @{author}!** You fixed all 3 bugs and restored my entire profile!\n\n"
-            f"Your handle has been permanently logged in the **Page Repair Crew** table on my README.\n\n"
-            f"### 🎁 Your Reward\n"
-            f"Here is your secret stash link: {FINAL_REWARD_URL}"
+            f"🔎 You inspected the source instead of stopping at the surface. Great job, @{author}! "
+            f"You found all the bugs — I hope you had fun. Thanks for playing!"
         )
     else:
-        reply = f"Calibration failed, @{author}! Double-check the token on my site or in my web console."
+        reply = (
+            f"Hey @{author}! Use the four-part answer format `[x:y:z:w]` in the Bug 3/3 issue title."
+        )
 
 else:
-    reply = (
-        f"Hey @{author}! To start the repair, open an issue titled "
-        f"`FIX 1/3: stack-logo` using the broken badge link in the README."
-    )
+    if state["stage"] == 0:
+        reply = (
+            f"Hey @{author}! To start Bug 1/3, just submit an issue titled "
+            f"`[FIX 1/3: stack-logo]`. No code changes are needed; the workflow handles the patch."
+        )
+    elif state["stage"] == 1:
+        reply = (
+            f"Hey @{author}! For Bug 2/3, decode the quote and submit an issue with the answer in brackets. "
+            f"No code changes are needed."
+        )
+    elif state["stage"] == 2:
+        reply = (
+            f"Hey @{author}! For Bug 3/3, use the four-part answer format `[x:y:z:w]` in the issue title."
+        )
+    else:
+        reply = f"Hey @{author}! The page is already fully restored."
 
 if changed == "true":
     with open("README.md", "w", encoding="utf-8") as f:

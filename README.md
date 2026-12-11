@@ -5,11 +5,13 @@
 
 <div align="center">
   <!-- BUG_STATE:QUOTE_START -->
-<i>"He loves her too early / She loved him too late."</i>
-<!-- BUG_STATE:QUOTE_END -->
+  <blockquote><i>"He loves her too early / She loved him too late."</i></blockquote>
+  <!-- BUG_STATE:QUOTE_END -->
   <!-- BUG_STATE:QUOTE_HINT_START -->
-
-<!-- BUG_STATE:QUOTE_HINT_END -->
+  <!-- BUG_STATE:QUOTE_HINT_END -->
+  <!-- BUG_STATE:STATUS_START -->
+  <sub>✅ Quote decoded by @Fred-CodeCrafts!</sub>
+  <!-- BUG_STATE:STATUS_END -->
 </div>
 
 ---
@@ -69,13 +71,6 @@
         <img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />
         <!-- BUG_STATE:STACK_END -->
       </p>
-      <!-- BUG_STATE:STATUS_START -->
-<blockquote>
-  <b>✅ Quote decoded by @Fred-CodeCrafts!</b><br />
-  <b>⚠️ Bug 3/3 Detected:</b> One last glitch — the 3D core on the right is still drifting off-axis.<br />
-  <i>Hint: Click the spinning donut to visit my site and find the calibration token, then <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5BCALIBRATION_TOKEN%5D&body=Core+calibrated!">submit Fix 3/3 here</a>.</i>
-</blockquote>
-<!-- BUG_STATE:STATUS_END -->
     </td>
     <td width="42%" valign="top" align="center">
       <!-- BUG_STATE:DONUT_START -->
@@ -83,12 +78,19 @@
         <img src="./assets/donut-glitched.gif" width="100%" alt="Off-axis spinning ASCII donut" />
       </a>
       <br />
-      <sub><code>CORE_AXIS: DRIFTING // ERR_0x03</code></sub>
+      <sub><code>BUG 3/3: HOLES WERE MADE FOR A REASON</code></sub>
+      <!-- BUG_STATE:DONUT_END -->
+      <!-- BUG_STATE:DONUT_HINT_START -->
+      <br />
+      <sub>
+        Bug 3/3 answer format: <code>[x:y:z:w]</code>.
+        <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue with that format in the title.</a>
+      </sub>
+      <!-- BUG_STATE:DONUT_HINT_END -->
       <br />
       <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
       <br />
       <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
-      <!-- BUG_STATE:DONUT_END -->
     </td>
   </tr>
 </table>
