@@ -9,7 +9,12 @@
     <i>"⠨⠶⠠⠓⠑ ⠇⠕⠧⠑⠎ ⠓⠑⠗ ⠞⠕⠕ ⠑⠁⠗⠇⠽ ⠌ ⠠⠎⠓⠑ ⠇⠕⠧⠑⠙ ⠓⠊⠍ ⠞⠕⠕ ⠇⠁⠞⠑⠲⠨⠄"</i>
   </h3>
   <!-- BUG_STATE:QUOTE_END -->
-  <!-- BUG_STATE:QUOTE_HINT_START --><!-- BUG_STATE:QUOTE_HINT_END -->
+  <!-- BUG_STATE:QUOTE_HINT_START -->
+  <sub>
+    Bug 2/3: Decode the text, then
+    <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.
+  </sub>
+  <!-- BUG_STATE:QUOTE_HINT_END -->
 </div>
 
 ---
@@ -66,15 +71,12 @@
         <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS" />
         <img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus" />
         <!-- BUG_STATE:STACK_START -->
-        <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+bro%2C+your+logo+should+be+a+Docker+logo+right+here.+Fixed+it+for+ya+%28%E2%8C%90%E2%96%A0_%E2%96%A0%29">
-          <img src="./assets/stack-broken.svg" alt="ERR_404: Broken Stack Logo" />
-        </a>
+        <img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />
         <!-- BUG_STATE:STACK_END -->
       </p>
       <!-- BUG_STATE:STATUS_START -->
       <blockquote>
-        <b>⚠️ Bug 1/3 Detected:</b><br />
-        Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+bro%2C+your+logo+should+be+a+Docker+logo+right+here.+Fixed+it+for+ya+%28%E2%8C%90%E2%96%A0_%E2%96%A0%29">open an issue here</a>).
+        <b>✅ Nice going, @Fred-CodeCrafts!</b> You patched the Docker logo.
       </blockquote>
       <!-- BUG_STATE:STATUS_END -->
     </td>
@@ -120,5 +122,5 @@
 <!-- BUG_STATE:SOLVERS_START -->
 | Solver | Stage Patched | Timestamp (UTC) |
 | :--- | :--- | :--- |
-| *No one yet — be the first to fix Bug 1/3!* | — | — |
+| @Fred-CodeCrafts | Bug 1/3 (`stack-logo`) | 2026-12-11 17:17 UTC |
 <!-- BUG_STATE:SOLVERS_END -->
