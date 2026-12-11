@@ -5,16 +5,11 @@
 
 <div align="center">
   <!-- BUG_STATE:QUOTE_START -->
-  <h3>
-    <i>"⠨⠶⠠⠓⠑ ⠇⠕⠧⠑⠎ ⠓⠑⠗ ⠞⠕⠕ ⠑⠁⠗⠇⠽ ⠌ ⠠⠎⠓⠑ ⠇⠕⠧⠑⠙ ⠓⠊⠍ ⠞⠕⠕ ⠇⠁⠞⠑⠲⠨⠄"</i>
-  </h3>
-  <!-- BUG_STATE:QUOTE_END -->
+<i>"He loves her too early / She loved him too late."</i>
+<!-- BUG_STATE:QUOTE_END -->
   <!-- BUG_STATE:QUOTE_HINT_START -->
-  <sub>
-    ⚠️ Bug 2/3: Decode the text, then
-    <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.
-  </sub>
-  <!-- BUG_STATE:QUOTE_HINT_END -->
+
+<!-- BUG_STATE:QUOTE_HINT_END -->
 </div>
 
 ---
@@ -75,10 +70,12 @@
         <!-- BUG_STATE:STACK_END -->
       </p>
       <!-- BUG_STATE:STATUS_START -->
-      <blockquote>
-        <b>✅ Nice going, @Fred-CodeCrafts!</b> You patched the Docker logo.
-      </blockquote>
-      <!-- BUG_STATE:STATUS_END -->
+<blockquote>
+  <b>✅ Quote decoded by @Fred-CodeCrafts!</b><br />
+  <b>⚠️ Bug 3/3 Detected:</b> One last glitch — the 3D core on the right is still drifting off-axis.<br />
+  <i>Hint: Click the spinning donut to visit my site and find the calibration token, then <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5BCALIBRATION_TOKEN%5D&body=Core+calibrated!">submit Fix 3/3 here</a>.</i>
+</blockquote>
+<!-- BUG_STATE:STATUS_END -->
     </td>
     <td width="42%" valign="top" align="center">
       <!-- BUG_STATE:DONUT_START -->
@@ -123,4 +120,5 @@
 | Solver | Stage Patched | Timestamp (UTC) |
 | :--- | :--- | :--- |
 | @Fred-CodeCrafts | Bug 1/3 (`stack-logo`) | 2026-12-11 17:17 UTC |
+| @Fred-CodeCrafts | Bug 2/3 (`intro-quote`) | 2026-12-11 21:59 UTC |
 <!-- BUG_STATE:SOLVERS_END -->
