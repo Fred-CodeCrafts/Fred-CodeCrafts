@@ -17,7 +17,7 @@
 <table>
   <tr>
     <td width="58%" valign="top">
-      <<h3>Hey, I'm Frederick 👋</h3>
+      <h3>Hey, I'm Frederick 👋</h3>
       <p>
         I write code from time to time. On this page, I hold the keys — outside of it, I'm  fixing someone's broken container (╯°□°）
       </p>
@@ -85,7 +85,9 @@
       <br />
       <sub><code>CORE_AXIS: DRIFTING // ERR_0x03</code></sub>
       <br />
-      <img src="./assets/parrot-live.gif" width="88" alt="Animated parrot flapping its wings" />
+      <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
+      <br />
+      <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
       <!-- BUG_STATE:DONUT_END -->
     </td>
   </tr>
@@ -93,11 +95,20 @@
 
 ---
 
-<details>
-  <summary><b>📊 System Telemetry & Metrics</b></summary>
-  <p align="center">
-    <img src="./assets/metrics.svg" alt="GitHub Metrics" width="100%" />
-  </p>
+<details open>
+  <summary><b>📊 System Telemetry & Activity</b></summary>
+  <table>
+    <tr>
+      <td width="46%" valign="middle" align="center">
+        <img src="./assets/calendar-3d.svg" alt="3D Commit Calendar" width="100%" />
+      </td>
+      <td width="54%" valign="middle" align="center">
+        <img src="./assets/projects-chart.svg" alt="Most Active Projects" width="100%" />
+        <br />
+        <img src="./assets/languages.svg" alt="Most Used Languages" width="100%" />
+      </td>
+    </tr>
+  </table>
 </details>
 
 ---

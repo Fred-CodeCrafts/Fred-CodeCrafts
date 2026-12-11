@@ -1,4 +1,4 @@
-"""Regenerate the profile's animated donut and parrot GIFs."""
+"""Regenerate the profile GIFs; parrot frames derive from terminal-parrot (MIT)."""
 
 from math import cos, pi, sin, sqrt
 from pathlib import Path
@@ -18,10 +18,27 @@ DONUT_CHARS = ".,-~:;=!*#$@"
 ICING_COLOR = (244, 91, 174)
 DOUGH_COLOR = (235, 157, 77)
 
-PARROT_FRAMES = 20
-PARROT_FRAME_DURATION_MS = 80
-PARROT_SIZE = 180
-PARROT_SCALE = 3
+PARROT_FRAMES = 10
+PARROT_FRAME_DURATION_MS = 100
+PARROT_FRAME_DIR = Path(__file__).parent / "parrot_frames"
+PARROT_COLORS = {
+    ".": "#493b91",
+    ",": "#584ac7",
+    "'": "#566ee0",
+    ":": "#398bd7",
+    ";": "#27b4c0",
+    "c": "#26c49b",
+    "l": "#57d17d",
+    "o": "#a9dc5c",
+    "d": "#e6d45b",
+    "k": "#f2ad4e",
+    "x": "#ef8064",
+    "0": "#e9688b",
+    "K": "#bd65c5",
+    "N": "#8666d5",
+    "O": "#4bb8cf",
+    "X": "#f4d15b",
+}
 
 
 def load_monospace_font():
@@ -111,102 +128,36 @@ def generate_donuts():
         )
 
 
-def rotate_points(points, pivot, angle):
-    angle = angle * pi / 180
-    cosine, sine = cos(angle), sin(angle)
-    px, py = pivot
-    return [
-        (
-            px + (x - px) * cosine - (y - py) * sine,
-            py + (x - px) * sine + (y - py) * cosine,
-        )
-        for x, y in points
-    ]
-
-
 def render_parrot_frame(frame):
-    size = PARROT_SIZE
-    scale = PARROT_SCALE
-    bob = 2 * sin(2 * pi * frame / PARROT_FRAMES)
-    image = Image.new("RGBA", (size * scale, size * scale), (0, 0, 0, 0))
+    width, height = DONUT_COLS * DONUT_CELL_WIDTH, DONUT_ROWS * DONUT_CELL_HEIGHT
+    font = load_monospace_font()
+    image = Image.new("RGB", (width, height), (11, 14, 22))
     draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((8, 8, width - 9, height - 9), radius=8, outline="#293447", width=2)
+    draw.ellipse((20, 18, 30, 28), fill="#ff5f57")
+    draw.ellipse((38, 18, 48, 28), fill="#febc2e")
+    draw.ellipse((56, 18, 66, 28), fill="#28c840")
+    draw.text((82, 13), "terminal", font=font, fill="#94a3b8")
+    draw.line((10, 40, width - 11, 40), fill="#293447", width=1)
+    draw.text((22, 52), "$ curl parrot.live", font=font, fill="#7ee787")
 
-    def point(x, y):
-        return (round(x * scale), round((y + bob) * scale))
-
-    def polygon(points, fill, outline="#183b35", width=2):
-        draw.polygon([point(x, y) for x, y in points], fill=fill)
-        if outline:
-            draw.line([point(x, y) for x, y in points + [points[0]]], fill=outline, width=width * scale)
-
-    def ellipse(box, fill, outline="#183b35", width=2):
-        left, top = point(box[0], box[1])
-        right, bottom = point(box[2], box[3])
-        draw.ellipse(
-            (left, top, right, bottom),
-            fill=fill,
-            outline=outline,
-            width=width * scale,
-        )
-
-    def line(points, fill, width=2):
-        draw.line([point(x, y) for x, y in points], fill=fill, width=width * scale)
-
-    polygon([(82, 111), (36, 137), (43, 148), (91, 131)], "#26b7cb")
-    polygon([(84, 117), (43, 150), (52, 159), (96, 134)], "#31c77c")
-    polygon([(88, 121), (60, 160), (70, 166), (101, 137)], "#367be0")
-
-    ellipse((61, 70, 132, 145), "#25b974", width=3)
-
-    wing_pivot = (87, 94)
-    wing = [(87, 83), (67, 61), (46, 60), (34, 81), (46, 105), (77, 117), (97, 103)]
-    wing_angle = -25 + 38 * sin(2 * pi * frame / PARROT_FRAMES)
-    rotated_wing = rotate_points(wing, wing_pivot, wing_angle)
-    polygon(rotated_wing, "#12a89c", width=3)
-    for feather_end in ((48, 73), (48, 84), (54, 96)):
-        rotated_line = rotate_points([wing_pivot, feather_end], wing_pivot, wing_angle)
-        line(rotated_line, "#65e0b0", width=2)
-
-    ellipse((76, 97, 119, 137), "#a5df4b", outline=None)
-    ellipse((94, 31, 151, 89), "#34c77d", width=3)
-    ellipse((113, 52, 147, 83), "#ffe05c", outline=None)
-
-    ellipse((129, 43, 142, 56), "#ffffff", outline="#183b35", width=2)
-    ellipse((134, 46, 140, 53), "#162d37", outline=None)
-    ellipse((136, 47, 138, 49), "#ffffff", outline=None)
-
-    polygon([(146, 56), (171, 64), (149, 72)], "#ffb52e", width=2)
-    polygon([(149, 71), (165, 72), (151, 81)], "#e87527", width=2)
-    line([(104, 138), (102, 150), (95, 153)], "#e87527", width=3)
-    line([(119, 137), (121, 149), (129, 152)], "#e87527", width=3)
-    line([(95, 153), (104, 153)], "#e87527", width=3)
-    line([(121, 152), (131, 152)], "#e87527", width=3)
-
-    return image.resize((size, size), Image.Resampling.LANCZOS)
+    frame_lines = (PARROT_FRAME_DIR / f"{frame}.txt").read_text(encoding="utf-8").splitlines()
+    for row, line in enumerate(frame_lines):
+        for column, character in enumerate(line):
+            color = PARROT_COLORS.get(character)
+            if color:
+                draw.text(
+                    (22 + column * DONUT_CELL_WIDTH, 86 + row * DONUT_CELL_HEIGHT),
+                    character,
+                    font=font,
+                    fill=color,
+                )
+    draw.text((22, height - 39), "Press Ctrl+C to quit", font=font, fill="#8b949e")
+    return image
 
 
 def generate_parrot():
-    rgba_frames = [render_parrot_frame(frame) for frame in range(PARROT_FRAMES)]
-    palette = rgba_frames[0].convert("RGB").quantize(
-        colors=255,
-        method=Image.Quantize.MEDIANCUT,
-    )
-    palette_values = palette.getpalette()
-    palette_values.extend([0] * (768 - len(palette_values)))
-    palette_values[255 * 3 : 255 * 3 + 3] = [0, 0, 0]
-    palette.putpalette(palette_values)
-
-    frames = []
-    for rgba in rgba_frames:
-        frame = rgba.convert("RGB").quantize(
-            palette=palette,
-            dither=Image.Dither.NONE,
-        )
-        frame.putpalette(palette_values)
-        transparent = rgba.getchannel("A").point(lambda alpha: 255 if alpha < 128 else 0)
-        frame.paste(255, mask=transparent)
-        frames.append(frame)
-
+    frames = [render_parrot_frame(frame) for frame in range(PARROT_FRAMES)]
     frames[0].save(
         ASSETS / "parrot-live.gif",
         save_all=True,
@@ -214,8 +165,6 @@ def generate_parrot():
         duration=PARROT_FRAME_DURATION_MS,
         loop=0,
         optimize=True,
-        transparency=255,
-        disposal=2,
     )
 
 
