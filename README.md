@@ -6,7 +6,7 @@
 <div align="center">
   <!-- BUG_STATE:QUOTE_START -->
   <h3>
-    <i>"⠨⠞⠨⠓⠨⠑ ⠨⠃⠨⠑⠨⠎⠨⠞ ⠨⠺⠨⠁⠨⠽ ⠨⠞⠨⠕ ⠨⠏⠨⠗⠨⠑⠨⠙⠨⠊⠨⠉⠨⠞ ⠨⠞⠨⠓⠨⠑ ⠨⠋⠨⠥⠨⠞⠨⠥⠨⠗⠨⠑ ⠨⠊⠨⠎ ⠨⠞⠨⠕ ⠨⠊⠨⠝⠨⠧⠨⠑⠨⠝⠨⠞ ⠨⠊⠨⠞."</i>
+    <i>"⠨⠶⠠⠓⠑ ⠇⠕⠧⠑⠎ ⠓⠑⠗ ⠞⠕⠕ ⠑⠁⠗⠇⠽ ⠌ ⠠⠎⠓⠑ ⠇⠕⠧⠑⠙ ⠓⠊⠍ ⠞⠕⠕ ⠇⠁⠞⠑⠲⠨⠄"</i>
   </h3>
   <sub>— <code>[AUTHOR_ENCODING_ERROR: check sidebar orgs & .keys]</code></sub>
   <!-- BUG_STATE:QUOTE_END -->
