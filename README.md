@@ -8,7 +8,6 @@
   <h3>
     <i>"⠨⠶⠠⠓⠑ ⠇⠕⠧⠑⠎ ⠓⠑⠗ ⠞⠕⠕ ⠑⠁⠗⠇⠽ ⠌ ⠠⠎⠓⠑ ⠇⠕⠧⠑⠙ ⠓⠊⠍ ⠞⠕⠕ ⠇⠁⠞⠑⠲⠨⠄"</i>
   </h3>
-  <sub>— <code>[AUTHOR_ENCODING_ERROR: check sidebar orgs & .keys]</code></sub>
   <!-- BUG_STATE:QUOTE_END -->
 </div>
 
