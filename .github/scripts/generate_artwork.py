@@ -21,24 +21,31 @@ DOUGH_COLOR = (235, 157, 77)
 PARROT_FRAMES = 10
 PARROT_FRAME_DURATION_MS = 100
 PARROT_FRAME_DIR = Path(__file__).parent / "parrot_frames"
-PARROT_COLORS = {
-    ".": "#493b91",
-    ",": "#584ac7",
-    "'": "#566ee0",
-    ":": "#398bd7",
-    ";": "#27b4c0",
-    "c": "#26c49b",
-    "l": "#57d17d",
-    "o": "#a9dc5c",
-    "d": "#e6d45b",
-    "k": "#f2ad4e",
-    "x": "#ef8064",
-    "0": "#e9688b",
-    "K": "#bd65c5",
-    "N": "#8666d5",
-    "O": "#4bb8cf",
-    "X": "#f4d15b",
+PARROT_SHADES = {
+    ".": 0.36,
+    ",": 0.42,
+    "'": 0.45,
+    ":": 0.50,
+    ";": 0.56,
+    "c": 0.62,
+    "l": 0.68,
+    "o": 0.73,
+    "d": 0.79,
+    "k": 0.86,
+    "x": 0.88,
+    "0": 0.90,
+    "K": 0.90,
+    "N": 0.92,
+    "O": 0.94,
+    "X": 0.96,
 }
+PARROT_COLOR_STOPS = (
+    (0, (59, 130, 246)),
+    (14, (34, 211, 238)),
+    (27, (52, 211, 153)),
+    (39, (163, 230, 53)),
+    (49, (251, 146, 60)),
+)
 
 
 def load_monospace_font():
@@ -128,6 +135,22 @@ def generate_donuts():
         )
 
 
+def parrot_color(column, character):
+    shade = PARROT_SHADES[character]
+    for (left_x, left_color), (right_x, right_color) in zip(
+        PARROT_COLOR_STOPS,
+        PARROT_COLOR_STOPS[1:],
+    ):
+        if column <= right_x:
+            position = (column - left_x) / (right_x - left_x)
+            factor = 0.45 + 0.55 * shade
+            return tuple(
+                int((left + (right - left) * position) * factor)
+                for left, right in zip(left_color, right_color)
+            )
+    return PARROT_COLOR_STOPS[-1][1]
+
+
 def render_parrot_frame(frame):
     width, height = DONUT_COLS * DONUT_CELL_WIDTH, DONUT_ROWS * DONUT_CELL_HEIGHT
     font = load_monospace_font()
@@ -144,13 +167,12 @@ def render_parrot_frame(frame):
     frame_lines = (PARROT_FRAME_DIR / f"{frame}.txt").read_text(encoding="utf-8").splitlines()
     for row, line in enumerate(frame_lines):
         for column, character in enumerate(line):
-            color = PARROT_COLORS.get(character)
-            if color:
+            if character in PARROT_SHADES:
                 draw.text(
                     (22 + column * DONUT_CELL_WIDTH, 86 + row * DONUT_CELL_HEIGHT),
                     character,
                     font=font,
-                    fill=color,
+                    fill=parrot_color(column, character),
                 )
     draw.text((22, height - 39), "Press Ctrl+C to quit", font=font, fill="#8b949e")
     return image
