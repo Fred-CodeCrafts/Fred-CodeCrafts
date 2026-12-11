@@ -79,7 +79,7 @@
     </td>
     <td width="42%" valign="top" align="center">
       <!-- BUG_STATE:DONUT_START -->
-      <a href="https://fred-codecrafts.github.io">
+      <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-glitched.gif?plain=1">
         <img src="./assets/donut-glitched.gif" width="100%" alt="Off-axis spinning ASCII donut" />
       </a>
       <br />

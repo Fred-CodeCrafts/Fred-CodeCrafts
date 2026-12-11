@@ -116,7 +116,7 @@ elif lower_title.startswith("fix 3/3:"):
         state["last_solver"] = author
         state["updated_at"] = now
 
-        readme = replace_block(readme, "DONUT", """<a href="https://fred-codecrafts.github.io">
+        readme = replace_block(readme, "DONUT", """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-calibrated.gif?plain=1">
   <img src="./assets/donut-calibrated.gif" width="100%" alt="Calibrated spinning ASCII donut" />
 </a>
 <br />

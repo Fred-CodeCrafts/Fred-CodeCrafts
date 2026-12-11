@@ -17,6 +17,7 @@ DONUT_CELL_HEIGHT = 15
 DONUT_CHARS = ".,-~:;=!*#$@"
 ICING_COLOR = (244, 91, 174)
 DOUGH_COLOR = (235, 157, 77)
+GIST_URL = "https://gist.github.com/Fred-CodeCrafts/1a6f6706da353c8d86fc86cd50379560"
 
 PARROT_FRAMES = 10
 PARROT_FRAME_DURATION_MS = 100
@@ -121,10 +122,37 @@ def render_donut_frame(frame, tilt, font):
     return image
 
 
+def add_gif_comment(path, text):
+    data = path.read_bytes()
+    if len(data) < 13 or data[:6] not in (b"GIF87a", b"GIF89a"):
+        raise ValueError(f"{path} is not a valid GIF")
+
+    packed_fields = data[10]
+    color_table_size = (
+        3 * (2 ** ((packed_fields & 0x07) + 1))
+        if packed_fields & 0x80
+        else 0
+    )
+    insertion_point = 13 + color_table_size
+    if insertion_point > len(data):
+        raise ValueError(f"{path} has a truncated global color table")
+
+    comment = text.encode("ascii")
+    extension = bytearray((0x21, 0xFE))
+    for offset in range(0, len(comment), 255):
+        chunk = comment[offset : offset + 255]
+        extension.append(len(chunk))
+        extension.extend(chunk)
+    extension.append(0)
+    path.write_bytes(data[:insertion_point] + extension + data[insertion_point:])
+
+
 def generate_donuts():
     font = load_monospace_font()
     for name, tilt in (("donut-glitched.gif", 0.32), ("donut-calibrated.gif", 0.0)):
-        frames = [render_donut_frame(frame, tilt, font) for frame in range(DONUT_FRAMES)]
+        frames = [
+            render_donut_frame(frame, tilt, font) for frame in range(DONUT_FRAMES)
+        ]
         frames[0].save(
             ASSETS / name,
             save_all=True,
@@ -133,6 +161,7 @@ def generate_donuts():
             loop=0,
             optimize=True,
         )
+        add_gif_comment(ASSETS / name, f"Gist: {GIST_URL}")
 
 
 def parrot_color(column, character):
