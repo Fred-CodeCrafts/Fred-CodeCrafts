@@ -17,6 +17,14 @@ DONUT_CELL_HEIGHT = 15
 DONUT_CHARS = ".,-~:;=!*#$@"
 ICING_COLOR = (244, 91, 174)
 DOUGH_COLOR = (235, 157, 77)
+SPRINKLE_COLORS = (
+    (91, 230, 255),
+    (255, 232, 112),
+    (183, 145, 255),
+    (255, 255, 255),
+    (255, 130, 111),
+)
+SPRINKLE_CHARS = ("*", "+", "x", ".", "/")
 GIST_URL = "https://gist.github.com/Fred-CodeCrafts/1a6f6706da353c8d86fc86cd50379560"
 
 PARROT_FRAMES = 10
@@ -61,7 +69,7 @@ def load_monospace_font():
     return ImageFont.load_default(size=14)
 
 
-def render_donut_frame(frame, tilt, font):
+def render_donut_frame(frame, tilt, font, sprinkles=False):
     cols, rows = DONUT_COLS, DONUT_ROWS
     cell_width, cell_height = DONUT_CELL_WIDTH, DONUT_CELL_HEIGHT
     size = (cols * cell_width, rows * cell_height)
@@ -71,6 +79,7 @@ def render_donut_frame(frame, tilt, font):
     ct, st = cos(tilt), sin(tilt)
     z_buffer = [[0.0] * cols for _ in range(rows)]
     cells = [[None] * cols for _ in range(rows)]
+    sprinkle_candidates = []
     light = (-0.35, -0.45, 0.82)
     light_length = sqrt(sum(component * component for component in light))
     light = tuple(component / light_length for component in light)
@@ -111,6 +120,14 @@ def render_donut_frame(frame, tilt, font):
             factor = 0.28 + brightness * 0.72
             color = tuple(min(255, int(channel * factor)) for channel in color_base)
             cells[y][x] = (DONUT_CHARS[shade], color)
+            is_sprinkle_sample = (
+                sprinkles
+                and stheta > 0.12
+                and ti % 4 == 1
+                and phi_index % 7 == (ti * 3) % 7
+            )
+            if is_sprinkle_sample:
+                sprinkle_candidates.append((x, y, inverse_depth))
 
     image = Image.new("RGB", size, (9, 12, 22))
     draw = ImageDraw.Draw(image)
@@ -119,7 +136,48 @@ def render_donut_frame(frame, tilt, font):
             if cell:
                 glyph, color = cell
                 draw.text((x * cell_width, y * cell_height), glyph, font=font, fill=color)
+    if sprinkles:
+        sprinkled_cells = set()
+        for index, (x, y, depth) in enumerate(sprinkle_candidates):
+            if depth < z_buffer[y][x] - 0.015 or (x, y) in sprinkled_cells:
+                continue
+            sprinkled_cells.add((x, y))
+            draw.text(
+                (x * cell_width, y * cell_height),
+                SPRINKLE_CHARS[index % len(SPRINKLE_CHARS)],
+                font=font,
+                fill=SPRINKLE_COLORS[index % len(SPRINKLE_COLORS)],
+            )
     return image
+
+
+def quantize_with_sprinkle_palette(frames):
+    palette_frame = frames[0].quantize(
+        colors=256,
+        method=Image.Quantize.MEDIANCUT,
+        dither=Image.Dither.NONE,
+    )
+    palette = palette_frame.getpalette()
+    if palette is None:
+        raise RuntimeError("Could not build a palette for the sprinkled donut.")
+
+    color_usage = {
+        index: count
+        for count, index in palette_frame.getcolors(maxcolors=256)
+    }
+    reserved_indices = sorted(
+        range(256),
+        key=lambda index: color_usage.get(index, 0),
+    )[: len(SPRINKLE_COLORS)]
+    for index, color in zip(reserved_indices, SPRINKLE_COLORS):
+        palette[index * 3 : index * 3 + 3] = color
+
+    palette_image = Image.new("P", (1, 1))
+    palette_image.putpalette(palette)
+    return [
+        frame.quantize(palette=palette_image, dither=Image.Dither.NONE)
+        for frame in frames
+    ]
 
 
 def add_gif_comment(path, text):
@@ -144,22 +202,32 @@ def add_gif_comment(path, text):
         extension.append(len(chunk))
         extension.extend(chunk)
     extension.append(0)
-    path.write_bytes(data[:insertion_point] + extension + data[insertion_point:])
+    extension_bytes = bytes(extension)
+    if extension_bytes not in data:
+        path.write_bytes(
+            data[:insertion_point] + extension_bytes + data[insertion_point:]
+        )
 
 
 def generate_donuts():
     font = load_monospace_font()
-    for name, tilt in (("donut-glitched.gif", 0.32), ("donut-calibrated.gif", 0.0)):
+    for name, tilt, sprinkles in (
+        ("donut-glitched.gif", 0.32, False),
+        ("donut-calibrated.gif", 0.0, True),
+    ):
         frames = [
-            render_donut_frame(frame, tilt, font) for frame in range(DONUT_FRAMES)
+            render_donut_frame(frame, tilt, font, sprinkles)
+            for frame in range(DONUT_FRAMES)
         ]
+        if sprinkles:
+            frames = quantize_with_sprinkle_palette(frames)
         frames[0].save(
             ASSETS / name,
             save_all=True,
             append_images=frames[1:],
             duration=DONUT_FRAME_DURATION_MS,
             loop=0,
-            optimize=True,
+            optimize=not sprinkles,
         )
         add_gif_comment(ASSETS / name, f"Gist: {GIST_URL}")
 

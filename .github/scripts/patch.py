@@ -124,8 +124,8 @@ elif normalized_title.startswith("fix 3/3:"):
         state["last_solver"] = author
         state["updated_at"] = now
 
-        readme = replace_block(readme, "DONUT", """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-glitched.gif?plain=1">
-  <img src="./assets/donut-glitched.gif" width="100%" alt="Spinning ASCII donut" />
+        readme = replace_block(readme, "DONUT", """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-calibrated.gif?plain=1">
+  <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
 </a>
 <br />
 <sub><code>BUG HUNT COMPLETE // 3/3 FOUND</code></sub>""")
