@@ -78,12 +78,11 @@
         <img src="./assets/donut-glitched.gif" width="100%" alt="Off-axis spinning ASCII donut" />
       </a>
       <br />
-      <sub><code>BUG 3/3: HOLES WERE MADE FOR A REASON</code></sub>
+      <sub>🐛 <code>BUG 3/3: HOLES WERE MADE FOR A REASON</code></sub>
       <!-- BUG_STATE:DONUT_END -->
       <!-- BUG_STATE:DONUT_HINT_START -->
       <br />
       <sub>
-        Bug 3/3 answer format: <code>[x:y:z:w]</code>.
         <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue.</a>
       </sub>
       <!-- BUG_STATE:DONUT_HINT_END -->
