@@ -78,7 +78,7 @@
         <img src="./assets/donut-glitched.gif" width="100%" alt="Off-axis spinning ASCII donut" />
       </a>
       <br />
-      <sub>🐛 <code>BUG 3/3: HOLES WERE MADE FOR A REASON</code></sub>
+      <sub>⚠️ <code>BUG 3/3: HOLES WERE MADE FOR A REASON</code></sub>
       <!-- BUG_STATE:DONUT_END -->
       <!-- BUG_STATE:DONUT_HINT_START -->
       <br />
