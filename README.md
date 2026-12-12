@@ -10,10 +10,6 @@
   <!-- BUG_STATE:QUOTE_HINT_START -->
   <!-- BUG_STATE:QUOTE_HINT_END -->
   <!-- BUG_STATE:STATUS_START -->
-<blockquote>
-  <b>🎉 All 3 bugs found by @Fred-CodeCrafts!</b><br />
-  You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
-</blockquote>
 <!-- BUG_STATE:STATUS_END -->
 </div>
 
@@ -81,20 +77,23 @@
   <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
 </a>
 <br />
-<sub><code>BUG HUNT COMPLETE // 3/3 FOUND</code></sub>
+<sub><code>🎉 BUG HUNT COMPLETE // 3/3 FOUND</code></sub>
+<br />
+<img src="./assets/parrot-live.gif" width="75%" alt="Recolored parrot.live terminal animation" />
+<br />
+<sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
 <!-- BUG_STATE:DONUT_END -->
-      <!-- BUG_STATE:DONUT_HINT_START -->
-
-<!-- BUG_STATE:DONUT_HINT_END -->
-      <br />
-      <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
-      <br />
-      <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 <!-- BUG_STATE:COMPLETION_START -->
+<div align="center">
+  <blockquote>
+    <b>🎉 All 3 bugs found by @Fred-CodeCrafts!</b><br />
+    You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
+  </blockquote>
+</div>
 <!-- BUG_STATE:COMPLETION_END -->
 
 ---
