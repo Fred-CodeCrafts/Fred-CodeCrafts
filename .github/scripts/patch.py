@@ -124,15 +124,18 @@ elif normalized_title.startswith("fix 3/3:"):
         state["updated_at"] = now
 
         readme = replace_block(readme, "DONUT", """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-calibrated.gif?plain=1">
-  <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
+  <img src="./assets/donut-calibrated.gif" width="75%" alt="Sprinkled fixed ASCII donut" />
 </a>
 <br />
-<sub><code>BUG HUNT COMPLETE // 3/3 FOUND</code></sub>""")
+<sub><code>🎉 BUG HUNT COMPLETE // 3/3 FOUND</code></sub>""")
         readme = replace_block(readme, "DONUT_HINT", "")
-        readme = replace_block(readme, "STATUS", f"""<blockquote>
+        readme = replace_block(readme, "STATUS", "")
+        readme = replace_block(readme, "COMPLETION", f"""<div align="center">
+<blockquote>
   <b>🎉 All 3 bugs found by @{author}!</b><br />
   You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
-</blockquote>""")
+</blockquote>
+</div>""")
         readme = log_solver(readme, author, "Bug 3/3 (`source-holes` 🏆)", now)
 
         changed = "true"
