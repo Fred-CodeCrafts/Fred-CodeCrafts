@@ -11,7 +11,7 @@
 
 <!-- BUG_STATE:QUOTE_HINT_END -->
 <!-- BUG_STATE:STATUS_QUOTE_START -->
-<sub>✅ Bug 2/3 patched by @Fred-CodeCrafts!</sub>
+
 <!-- BUG_STATE:STATUS_QUOTE_END -->
 </div>
 
@@ -73,7 +73,7 @@
 <!-- BUG_STATE:STACK_END -->
       </p>
       <!-- BUG_STATE:STATUS_STACK_START -->
-      <sub>✅ Bug 1/3 patched by @Fred-CodeCrafts!</sub>
+
       <!-- BUG_STATE:STATUS_STACK_END -->
     </td>
     <td width="42%" valign="top" align="center">
@@ -95,13 +95,17 @@
 <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
 <br />
 <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
-<!-- BUG_STATE:DONUT_END -->
 </td>
 </tr>
 </table>
 
 <!-- BUG_STATE:COMPLETION_START -->
-
+<div align="center">
+<blockquote>
+  <b>🎉 All 3 bugs found by @Fred-CodeCrafts!</b><br />
+  You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
+</blockquote>
+</div>
 <!-- BUG_STATE:COMPLETION_END -->
 
 ---
