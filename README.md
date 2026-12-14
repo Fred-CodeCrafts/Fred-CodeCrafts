@@ -11,7 +11,6 @@
 
 <!-- BUG_STATE:QUOTE_HINT_END -->
 <!-- BUG_STATE:STATUS_QUOTE_START -->
-
 <!-- BUG_STATE:STATUS_QUOTE_END -->
 </div>
 
@@ -73,7 +72,6 @@
 <!-- BUG_STATE:STACK_END -->
       </p>
       <!-- BUG_STATE:STATUS_STACK_START -->
-
       <!-- BUG_STATE:STATUS_STACK_END -->
     </td>
     <td width="42%" valign="top" align="center">

@@ -20,7 +20,8 @@ with open("README.md", "r", encoding="utf-8") as f:
 
 def replace_block(text, name, new_content):
     pattern = rf"(<!-- BUG_STATE:{name}_START -->).*?(<!-- BUG_STATE:{name}_END -->)"
-    return re.sub(pattern, rf"\1\n{new_content}\n\2", text, flags=re.DOTALL)
+    replacement = rf"\1\n{new_content}\n\2" if new_content else r"\1\n\2"
+    return re.sub(pattern, replacement, text, flags=re.DOTALL)
 
 def log_solver(text, solver, stage_label, timestamp):
     row = f"<tr><td>@{solver}</td><td>{stage_label}</td><td>{timestamp}</td></tr>"
