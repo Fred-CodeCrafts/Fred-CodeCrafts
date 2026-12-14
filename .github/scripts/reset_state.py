@@ -66,13 +66,6 @@ def reset_expired_state(state, readme, now):
     readme = replace_block(readme, "QUOTE_HINT", "")
     readme = replace_block(readme, "DONUT_HINT", "")
     readme = replace_block(readme, "COMPLETION", "")
-    readme = replace_block(
-        readme,
-        "SOLVERS",
-        """| Solver | Stage Patched | Timestamp (UTC) |
-| :--- | :--- | :--- |
-| *No one yet — be the first to fix Bug 1/3!* | — | — |""",
-    )
 
     state["stage"] = 0
     state["last_solver"] = None

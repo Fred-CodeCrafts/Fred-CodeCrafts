@@ -23,11 +23,20 @@ def replace_block(text, name, new_content):
     return re.sub(pattern, rf"\1\n{new_content}\n\2", text, flags=re.DOTALL)
 
 def log_solver(text, solver, stage_label, timestamp):
-    row = f"| @{solver} | {stage_label} | {timestamp} |"
-    if "*No one yet" in text:
-        header = "| Solver | Stage Patched | Timestamp (UTC) |\n| :--- | :--- | :--- |\n"
-        return replace_block(text, "SOLVERS", header + row)
-    return text.replace("<!-- BUG_STATE:SOLVERS_END -->", f"{row}\n<!-- BUG_STATE:SOLVERS_END -->")
+    row = f"<tr><td>@{solver}</td><td>{stage_label}</td><td>{timestamp}</td></tr>"
+    row_counts = {}
+    for side in ("LEFT", "RIGHT"):
+        pattern = rf"<!-- BUG_STATE:SOLVERS_{side}_START -->(.*?)<!-- BUG_STATE:SOLVERS_{side}_END -->"
+        match = re.search(pattern, text, flags=re.DOTALL)
+        if match is None:
+            raise RuntimeError(f"Missing SOLVERS_{side} block in README.md.")
+        row_counts[side] = len(re.findall(r"<tr><td>", match.group(1)))
+
+    side = "LEFT" if row_counts["LEFT"] <= row_counts["RIGHT"] else "RIGHT"
+    marker = f"<!-- BUG_STATE:SOLVERS_{side}_END -->"
+    if marker not in text:
+        raise RuntimeError(f"Missing {marker} marker in README.md.")
+    return text.replace(marker, f"{row}\n{marker}", 1)
 
 def strip_answer_brackets(value):
     value = value.strip()

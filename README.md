@@ -124,10 +124,28 @@
 ---
 
 #### 🛠️ Page Repair Crew
-<sub>I'm still building the bug hunt — more bugs coming soon. The hunt resets 24 hours after the latest patch.</sub>
+<sub>I'm still building the bug hunt — more bugs coming soon. The hunt resets 24 hours after the latest patch; solver history stays.</sub>
 
 <!-- BUG_STATE:SOLVERS_START -->
-| Solver | Stage Patched | Timestamp (UTC) |
-| :--- | :--- | :--- |
-| *No one yet — be the first to fix Bug 1/3!* | — | — |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <table>
+        <tr><th>Solver</th><th>Stage Patched</th><th>Timestamp (UTC)</th></tr>
+        <!-- BUG_STATE:SOLVERS_LEFT_START -->
+        <tr><td>@Fred-CodeCrafts</td><td>Bug 1/3 (`stack-logo`)</td><td>2026-12-11 17:17 UTC</td></tr>
+        <tr><td>@Fred-CodeCrafts</td><td>Bug 3/3 (`source-holes` 🏆)</td><td>2026-12-12 04:41 UTC</td></tr>
+        <!-- BUG_STATE:SOLVERS_LEFT_END -->
+      </table>
+    </td>
+    <td width="50%" valign="top">
+      <table>
+        <tr><th>Solver</th><th>Stage Patched</th><th>Timestamp (UTC)</th></tr>
+        <!-- BUG_STATE:SOLVERS_RIGHT_START -->
+        <tr><td>@Fred-CodeCrafts</td><td>Bug 2/3 (`intro-quote`)</td><td>2026-12-11 21:59 UTC</td></tr>
+        <!-- BUG_STATE:SOLVERS_RIGHT_END -->
+      </table>
+    </td>
+  </tr>
+</table>
 <!-- BUG_STATE:SOLVERS_END -->
