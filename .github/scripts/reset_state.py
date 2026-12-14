@@ -47,7 +47,6 @@ def reset_expired_state(state, readme, now):
   Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+bro%2C+patching+that+broken+stack+logo+for+you%21+%28this+is+a+simple+patch%2C+just+create+an+issue%29">open an issue here</a>).
 </blockquote>""")
     readme = replace_block(readme, "STATUS_QUOTE", "")
-    readme = replace_block(readme, "STATUS_DONUT", "")
     readme = replace_block(
         readme,
         "DONUT",
@@ -56,12 +55,19 @@ def reset_expired_state(state, readme, now):
 </a>
 <br />
 <sub><code>CORE_AXIS: DRIFTING // ERR_0x03</code></sub>
+        <!-- BUG_STATE:STATUS_DONUT_START -->
+
+        <!-- BUG_STATE:STATUS_DONUT_END -->
+        <!-- BUG_STATE:DONUT_HINT_START -->
+
+        <!-- BUG_STATE:DONUT_HINT_END -->
 <br />
 <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
 <br />
 <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>""",
     )
     readme = replace_block(readme, "QUOTE_HINT", "")
+    readme = replace_block(readme, "STATUS_DONUT", "")
     readme = replace_block(readme, "DONUT_HINT", "")
     readme = replace_block(readme, "COMPLETION", "")
 

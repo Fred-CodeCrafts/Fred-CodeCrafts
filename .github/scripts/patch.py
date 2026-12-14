@@ -112,12 +112,16 @@ elif normalized_title.startswith("fix 2/3:"):
         readme = replace_block(
             readme,
             "STATUS_DONUT",
-            "<sub>⚠️ Bug 3/3 detected — the donut needs repair.</sub>",
+            "<br />\n<sub>⚠️ Bug 3/3 detected — the donut needs repair.</sub>",
         )
-        readme = replace_block(readme, "DONUT_HINT", """<br />
+        readme = replace_block(
+            readme,
+            "DONUT_HINT",
+            """<br />
 <sub>
   <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue.</a>
-</sub>""")
+</sub>""",
+        )
         readme = log_solver(readme, author, "Bug 2/3 (`intro-quote`)", now)
 
         changed = "true"
@@ -150,7 +154,13 @@ elif normalized_title.startswith("fix 3/3:"):
   <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
 </a>
 <br />
-<sub><code>🎉 BUG HUNT COMPLETE // 3/3 FOUND</code></sub>
+<sub><code>CORE_AXIS: CALIBRATED</code></sub>
+<!-- BUG_STATE:STATUS_DONUT_START -->
+
+<!-- BUG_STATE:STATUS_DONUT_END -->
+<!-- BUG_STATE:DONUT_HINT_START -->
+
+<!-- BUG_STATE:DONUT_HINT_END -->
 <br />
 <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
 <br />
@@ -158,14 +168,10 @@ elif normalized_title.startswith("fix 3/3:"):
         readme = replace_block(
             readme,
             "STATUS_DONUT",
-            f"<sub>🎉 Bug 3/3 patched by @{author}! Hunt complete.</sub>",
+            f"<br />\n<sub>🎉 Bug 3/3 patched by @{author}! Hunt complete.</sub>",
         )
-        readme = replace_block(readme, "COMPLETION", f"""<div align="center">
-<blockquote>
-  <b>🎉 All 3 bugs found by @{author}!</b><br />
-  You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
-</blockquote>
-</div>""")
+        readme = replace_block(readme, "DONUT_HINT", "")
+        readme = replace_block(readme, "COMPLETION", "")
         readme = log_solver(readme, author, "Bug 3/3 (`source-holes` 🏆)", now)
 
         changed = "true"
