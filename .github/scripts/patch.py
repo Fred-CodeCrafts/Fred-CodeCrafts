@@ -105,7 +105,7 @@ elif normalized_title.startswith("fix 2/3:"):
             "STACK",
             '<img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />',
         )
-        readme = replace_block(readme, "STATUS_STACK", "")
+        readme = replace_block(readme, "STATUS_STACK", "<br />")
         readme = replace_block(
             readme,
             "QUOTE",

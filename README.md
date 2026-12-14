@@ -73,7 +73,7 @@
 <!-- BUG_STATE:STACK_END -->
       </p>
       <!-- BUG_STATE:STATUS_STACK_START -->
-
+<br />
 <!-- BUG_STATE:STATUS_STACK_END -->
     </td>
     <td width="42%" valign="top" align="center">
