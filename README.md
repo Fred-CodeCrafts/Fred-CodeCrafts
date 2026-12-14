@@ -69,16 +69,11 @@
         <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS" />
         <img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus" />
         <!-- BUG_STATE:STACK_START -->
-<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+bro%2C+patching+that+broken+stack+logo+for+you%21+%28this+is+a+simple+patch%2C+just+create+an+issue%29">
-  <img src="./assets/stack-broken.svg" alt="ERR_404: Broken Stack Logo" />
-</a>
+        <img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />
 <!-- BUG_STATE:STACK_END -->
       </p>
       <!-- BUG_STATE:STATUS_STACK_START -->
-      <blockquote>
-  <b>⚠️ Bug 1/3 detected:</b><br />
-  Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+bro%2C+patching+that+broken+stack+logo+for+you%21+%28this+is+a+simple+patch%2C+just+create+an+issue%29">open an issue here</a>).
-      </blockquote>
+      <sub>✅ Bug 1/3 patched by @Fred-CodeCrafts!</sub>
       <!-- BUG_STATE:STATUS_STACK_END -->
     </td>
     <td width="42%" valign="top" align="center">
@@ -87,21 +82,15 @@
   <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
 </a>
 <br />
-<sub><code>🎉 BUG HUNT COMPLETE // 3/3 FOUND</code></sub>
-<br />
-<img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
-<br />
-<sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
-<!-- BUG_STATE:DONUT_END -->
+<sub><code>CORE_AXIS: CALIBRATED</code></sub>
 <!-- BUG_STATE:STATUS_DONUT_START -->
+<br />
 <sub>🎉 Bug 3/3 patched by @Fred-CodeCrafts! Hunt complete.</sub>
 <!-- BUG_STATE:STATUS_DONUT_END -->
 <!-- BUG_STATE:DONUT_HINT_START -->
-<br />
-<sub>
-  <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue.</a>
-</sub>
+
 <!-- BUG_STATE:DONUT_HINT_END -->
+<!-- BUG_STATE:DONUT_END -->
 <br />
 <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
 <br />
@@ -112,12 +101,7 @@
 </table>
 
 <!-- BUG_STATE:COMPLETION_START -->
-<div align="center">
-<blockquote>
-  <b>🎉 All 3 bugs found by @Fred-CodeCrafts!</b><br />
-  You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
-</blockquote>
-</div>
+
 <!-- BUG_STATE:COMPLETION_END -->
 
 ---

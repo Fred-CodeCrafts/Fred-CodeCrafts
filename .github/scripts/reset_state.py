@@ -61,10 +61,7 @@ def reset_expired_state(state, readme, now):
         <!-- BUG_STATE:DONUT_HINT_START -->
 
         <!-- BUG_STATE:DONUT_HINT_END -->
-<br />
-<img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
-<br />
-<sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>""",
+""",
     )
     readme = replace_block(readme, "QUOTE_HINT", "")
     readme = replace_block(readme, "STATUS_DONUT", "")

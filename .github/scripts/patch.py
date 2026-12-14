@@ -100,6 +100,11 @@ elif normalized_title.startswith("fix 2/3:"):
 
         readme = replace_block(
             readme,
+            "STACK",
+            '<img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />',
+        )
+        readme = replace_block(
+            readme,
             "QUOTE",
             '<i>"He loves her too early / She loved him too late."</i>',
         )
@@ -150,6 +155,16 @@ elif normalized_title.startswith("fix 3/3:"):
         state["last_solver"] = author
         state["updated_at"] = now
 
+        readme = replace_block(
+            readme,
+            "STACK",
+            '<img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />',
+        )
+        readme = replace_block(
+            readme,
+            "QUOTE",
+            '<i>"He loves her too early / She loved him too late."</i>',
+        )
         readme = replace_block(readme, "DONUT", """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-calibrated.gif?plain=1">
   <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
 </a>
@@ -161,10 +176,7 @@ elif normalized_title.startswith("fix 3/3:"):
 <!-- BUG_STATE:DONUT_HINT_START -->
 
 <!-- BUG_STATE:DONUT_HINT_END -->
-<br />
-<img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
-<br />
-<sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>""")
+""")
         readme = replace_block(
             readme,
             "STATUS_DONUT",
