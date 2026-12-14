@@ -8,6 +8,10 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: bug-hunt-state
+  cancel-in-progress: false
+
 jobs:
   process_patch:
     runs-on: ubuntu-latest

@@ -1,0 +1,33 @@
+name: Reset Expired Bug Hunt
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bug-hunt-state
+  cancel-in-progress: false
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repo
+        uses: actions/checkout@v4
+
+      - name: Reset expired state
+        id: reset
+        run: python3 .github/scripts/reset_state.py
+
+      - name: Commit reset README & state
+        if: steps.reset.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md state.json
+          git commit -m "chore(profile): reset expired bug hunt"
+          git push

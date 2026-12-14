@@ -5,11 +5,18 @@
 
 <div align="center">
   <!-- BUG_STATE:QUOTE_START -->
-  <blockquote><i>"He loves her too early / She loved him too late."</i></blockquote>
-  <!-- BUG_STATE:QUOTE_END -->
+<h3>
+  <i>"⠨⠶⠠⠓⠑ ⠇⠕⠧⠑⠎ ⠓⠑⠗ ⠞⠕⠕ ⠑⠁⠗⠇⠽ ⠌ ⠠⠎⠓⠑ ⠇⠕⠧⠑⠙ ⠓⠊⠍ ⠞⠕⠕ ⠇⠁⠞⠑⠲⠨⠄"</i>
+</h3>
+<!-- BUG_STATE:QUOTE_END -->
   <!-- BUG_STATE:QUOTE_HINT_START -->
-  <!-- BUG_STATE:QUOTE_HINT_END -->
+
+<!-- BUG_STATE:QUOTE_HINT_END -->
   <!-- BUG_STATE:STATUS_START -->
+<blockquote>
+  <b>⚠️ Bug 1/3 Detected:</b><br />
+  Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">open an issue here</a>).
+</blockquote>
 <!-- BUG_STATE:STATUS_END -->
 </div>
 
@@ -67,33 +74,33 @@
         <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS" />
         <img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus" />
         <!-- BUG_STATE:STACK_START -->
-        <img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />
-        <!-- BUG_STATE:STACK_END -->
+<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">
+  <img src="./assets/stack-broken.svg" alt="ERR_404: Broken Stack Logo" />
+</a>
+<!-- BUG_STATE:STACK_END -->
       </p>
     </td>
     <td width="42%" valign="top" align="center">
       <!-- BUG_STATE:DONUT_START -->
-<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-calibrated.gif?plain=1">
-  <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
+<a href="https://fred-codecrafts.github.io">
+  <img src="./assets/donut-glitched.gif" width="100%" alt="Off-axis spinning ASCII donut" />
 </a>
 <br />
-<sub><code>🎉 BUG HUNT COMPLETE // 3/3 FOUND</code></sub>
+<sub><code>CORE_AXIS: DRIFTING // ERR_0x03</code></sub>
 <br />
 <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
 <br />
 <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
 <!-- BUG_STATE:DONUT_END -->
+<!-- BUG_STATE:DONUT_HINT_START -->
+
+<!-- BUG_STATE:DONUT_HINT_END -->
 </td>
 </tr>
 </table>
 
 <!-- BUG_STATE:COMPLETION_START -->
-<div align="center">
-  <blockquote>
-    <b>🎉 All 3 bugs found by @Fred-CodeCrafts!</b><br />
-    You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
-  </blockquote>
-</div>
+
 <!-- BUG_STATE:COMPLETION_END -->
 
 ---
@@ -117,12 +124,10 @@
 ---
 
 #### 🛠️ Page Repair Crew
-<sub>I'm still building the bug hunt — more bugs coming soon.</sub>
+<sub>I'm still building the bug hunt — more bugs coming soon. The hunt resets 24 hours after the latest patch.</sub>
 
 <!-- BUG_STATE:SOLVERS_START -->
 | Solver | Stage Patched | Timestamp (UTC) |
 | :--- | :--- | :--- |
-| @Fred-CodeCrafts | Bug 1/3 (`stack-logo`) | 2026-12-11 17:17 UTC |
-| @Fred-CodeCrafts | Bug 2/3 (`intro-quote`) | 2026-12-11 21:59 UTC |
-| @Fred-CodeCrafts | Bug 3/3 (`source-holes` 🏆) | 2026-12-12 04:41 UTC |
+| *No one yet — be the first to fix Bug 1/3!* | — | — |
 <!-- BUG_STATE:SOLVERS_END -->
