@@ -140,9 +140,9 @@
       <table>
         <tr><th>Solver</th><th>Stage Patched</th><th>Timestamp (UTC)</th></tr>
         <!-- BUG_STATE:SOLVERS_LEFT_START -->
-        <tr><td>@CygniCC</td><td>Bug 1/3 (`stack-logo`)</td><td>2026-12-14 09:46 UTC</td></tr>
-        <tr><td>@CygniCC</td><td>Bug 2/3 (`intro-quote`)</td><td>2026-12-14 09:50 UTC</td></tr>
-        <tr><td>@CygniCC</td><td>Bug 3/3 (`source-holes` 🏆)</td><td>2026-12-14 09:51 UTC</td></tr>
+        <tr><td>@CygniCC</td><td>Bug 1/3 (`stack-logo`)</td><td>2026-12-14 09:57 UTC</td></tr>
+        <tr><td>@CygniCC</td><td>Bug 2/3 (`intro-quote`)</td><td>2026-12-14 09:58 UTC</td></tr>
+        <tr><td>@CygniCC</td><td>Bug 3/3 (`source-holes` 🏆)</td><td>2026-12-14 10:01 UTC</td></tr>
         <!-- BUG_STATE:SOLVERS_LEFT_END -->
       </table>
     </td>
