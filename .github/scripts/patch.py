@@ -165,6 +165,8 @@ elif normalized_title.startswith("fix 3/3:"):
             "QUOTE",
             '<i>"He loves her too early / She loved him too late."</i>',
         )
+        readme = replace_block(readme, "STATUS_STACK", "")
+        readme = replace_block(readme, "STATUS_QUOTE", "")
         readme = replace_block(readme, "DONUT", """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-calibrated.gif?plain=1">
   <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
 </a>
