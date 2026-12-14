@@ -5,12 +5,13 @@
 
 <div align="center">
   <!-- BUG_STATE:QUOTE_START -->
-<i>"He loves her too early / She loved him too late."</i> <sub>✅ Bug 2/3 patched by @CygniCC!</sub>
+<i>"He loves her too early / She loved him too late."</i>
 <!-- BUG_STATE:QUOTE_END -->
   <!-- BUG_STATE:QUOTE_HINT_START -->
 <!-- BUG_STATE:QUOTE_HINT_END -->
 <!-- BUG_STATE:STATUS_QUOTE_START -->
-
+<br />
+<sub>✅ Bug 2/3 patched by @CygniCC!</sub>
 <!-- BUG_STATE:STATUS_QUOTE_END -->
 </div>
 
@@ -72,7 +73,7 @@
 <!-- BUG_STATE:STACK_END -->
       </p>
       <!-- BUG_STATE:STATUS_STACK_START -->
-<div align="center"><sub>✅ Bug 1/3 patched by @CygniCC!</sub></div>
+<sub>✅ Bug 1/3 patched by @CygniCC!</sub>
 <!-- BUG_STATE:STATUS_STACK_END -->
     </td>
     <td width="42%" valign="top" align="center">
