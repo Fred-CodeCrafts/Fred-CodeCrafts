@@ -5,15 +5,13 @@
 
 <div align="center">
   <!-- BUG_STATE:QUOTE_START -->
-<h3>
-  <i>"⠨⠶⠠⠓⠑ ⠇⠕⠧⠑⠎ ⠓⠑⠗ ⠞⠕⠕ ⠑⠁⠗⠇⠽ ⠌ ⠠⠎⠓⠑ ⠇⠕⠧⠑⠙ ⠓⠊⠍ ⠞⠕⠕ ⠇⠁⠞⠑⠲⠨⠄"</i>
-</h3>
+<i>"He loves her too early / She loved him too late."</i>
 <!-- BUG_STATE:QUOTE_END -->
   <!-- BUG_STATE:QUOTE_HINT_START -->
 <!-- BUG_STATE:QUOTE_HINT_END -->
 <!-- BUG_STATE:STATUS_QUOTE_START -->
 <br />
-<sub>⚠️ Bug 2/3 detected — decode the quote. <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.</sub>
+<sub>✅ Bug 2/3 patched by @CygniCC!</sub>
 <!-- BUG_STATE:STATUS_QUOTE_END -->
 </div>
 
@@ -75,7 +73,7 @@
 <!-- BUG_STATE:STACK_END -->
       </p>
       <!-- BUG_STATE:STATUS_STACK_START -->
-<blockquote><h4>✅ Bug 1/3 patched by @CygniCC!</h4></blockquote>
+<br />
 <!-- BUG_STATE:STATUS_STACK_END -->
     </td>
     <td width="42%" valign="top" align="center">
@@ -86,8 +84,14 @@
 <br />
 <sub><code>CORE_AXIS: DRIFTING // ERR_0x03</code></sub>
 <!-- BUG_STATE:STATUS_DONUT_START -->
+<br />
+<sub>⚠️ Bug 3/3 detected — the donut needs repair.</sub>
 <!-- BUG_STATE:STATUS_DONUT_END -->
 <!-- BUG_STATE:DONUT_HINT_START -->
+<br />
+<sub>
+  <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue.</a>
+</sub>
 <!-- BUG_STATE:DONUT_HINT_END -->
 
 <!-- BUG_STATE:DONUT_END -->
@@ -137,6 +141,7 @@
         <tr><td>@CygniCC</td><td>Bug 2/3 (`intro-quote`)</td><td>2026-12-14 09:30 UTC</td></tr>
         <tr><td>@CygniCC</td><td>Bug 3/3 (`source-holes` 🏆)</td><td>2026-12-14 09:42 UTC</td></tr>
         <tr><td>@CygniCC</td><td>Bug 1/3 (`stack-logo`)</td><td>2026-12-14 09:57 UTC</td></tr>
+<tr><td>@CygniCC</td><td>Bug 2/3 (`intro-quote`)</td><td>2026-12-14 09:58 UTC</td></tr>
 <!-- BUG_STATE:SOLVERS_LEFT_END -->
       </table>
     </td>
