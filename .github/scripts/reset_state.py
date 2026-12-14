@@ -42,14 +42,12 @@ def reset_expired_state(state, readme, now):
   <img src="./assets/stack-broken.svg" alt="ERR_404: Broken Stack Logo" />
 </a>""",
     )
-    readme = replace_block(
-        readme,
-        "STATUS",
-        """<blockquote>
-  <b>⚠️ Bug 1/3 Detected:</b><br />
+    readme = replace_block(readme, "STATUS_STACK", """<blockquote>
+  <b>⚠️ Bug 1/3 detected:</b><br />
   Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">open an issue here</a>).
-</blockquote>""",
-    )
+</blockquote>""")
+    readme = replace_block(readme, "STATUS_QUOTE", "")
+    readme = replace_block(readme, "STATUS_DONUT", "")
     readme = replace_block(
         readme,
         "DONUT",

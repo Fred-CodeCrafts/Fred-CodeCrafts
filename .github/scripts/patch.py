@@ -32,7 +32,8 @@ def log_solver(text, solver, stage_label, timestamp):
             raise RuntimeError(f"Missing SOLVERS_{side} block in README.md.")
         row_counts[side] = len(re.findall(r"<tr><td>", match.group(1)))
 
-    side = "LEFT" if row_counts["LEFT"] <= row_counts["RIGHT"] else "RIGHT"
+    completed_cycles = sum(row_counts.values()) // 3
+    side = "LEFT" if completed_cycles % 2 == 0 else "RIGHT"
     marker = f"<!-- BUG_STATE:SOLVERS_{side}_END -->"
     if marker not in text:
         raise RuntimeError(f"Missing {marker} marker in README.md.")
@@ -60,10 +61,17 @@ if normalized_title == "fix 1/3: stack-logo":
         state["updated_at"] = now
 
         readme = replace_block(readme, "STACK", '<img src="./assets/stack-fixed.svg" alt="Docker (Patched)" />')
-        readme = replace_block(readme, "STATUS", f"""<blockquote>
-  <b>✅ Bug 1/3 submitted by @{author}!</b><br />
-  No code changes were needed — submitting the issue patched the Docker logo.
-</blockquote>""")
+        readme = replace_block(
+            readme,
+            "STATUS_STACK",
+            f"<sub>✅ Bug 1/3 patched by @{author}!</sub>",
+        )
+        readme = replace_block(
+            readme,
+            "STATUS_QUOTE",
+            "<sub>⚠️ Bug 2/3 detected — decode the quote.</sub>",
+        )
+        readme = replace_block(readme, "STATUS_DONUT", "")
         readme = replace_block(readme, "QUOTE_HINT", """<sub>
   ⚠️ Bug 2/3: Decode the quote; no code changes are needed. Just submit an issue with your answer in brackets:
   <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.
@@ -99,7 +107,16 @@ elif normalized_title.startswith("fix 2/3:"):
             '<i>"He loves her too early / She loved him too late."</i>',
         )
         readme = replace_block(readme, "QUOTE_HINT", "")
-        readme = replace_block(readme, "STATUS", f"<sub>✅ Quote decoded by @{author}!</sub>")
+        readme = replace_block(
+            readme,
+            "STATUS_QUOTE",
+            f"<sub>✅ Bug 2/3 patched by @{author}!</sub>",
+        )
+        readme = replace_block(
+            readme,
+            "STATUS_DONUT",
+            "<sub>⚠️ Bug 3/3 detected — the donut needs repair.</sub>",
+        )
         readme = replace_block(readme, "DONUT_HINT", """<br />
 <sub>
   <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue.</a>
@@ -141,7 +158,11 @@ elif normalized_title.startswith("fix 3/3:"):
 <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
 <br />
 <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>""")
-        readme = replace_block(readme, "STATUS", "")
+        readme = replace_block(
+            readme,
+            "STATUS_DONUT",
+            f"<sub>🎉 Bug 3/3 patched by @{author}! Hunt complete.</sub>",
+        )
         readme = replace_block(readme, "COMPLETION", f"""<div align="center">
 <blockquote>
   <b>🎉 All 3 bugs found by @{author}!</b><br />

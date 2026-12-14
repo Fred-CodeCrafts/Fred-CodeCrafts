@@ -12,12 +12,9 @@
   <!-- BUG_STATE:QUOTE_HINT_START -->
 
 <!-- BUG_STATE:QUOTE_HINT_END -->
-  <!-- BUG_STATE:STATUS_START -->
-<blockquote>
-  <b>⚠️ Bug 1/3 Detected:</b><br />
-  Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">open an issue here</a>).
-</blockquote>
-<!-- BUG_STATE:STATUS_END -->
+<!-- BUG_STATE:STATUS_QUOTE_START -->
+
+<!-- BUG_STATE:STATUS_QUOTE_END -->
 </div>
 
 ---
@@ -79,6 +76,12 @@
 </a>
 <!-- BUG_STATE:STACK_END -->
       </p>
+      <!-- BUG_STATE:STATUS_STACK_START -->
+      <blockquote>
+  <b>⚠️ Bug 1/3 detected:</b><br />
+  Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">open an issue here</a>).
+      </blockquote>
+      <!-- BUG_STATE:STATUS_STACK_END -->
     </td>
     <td width="42%" valign="top" align="center">
       <!-- BUG_STATE:DONUT_START -->
@@ -92,6 +95,9 @@
 <br />
 <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
 <!-- BUG_STATE:DONUT_END -->
+<!-- BUG_STATE:STATUS_DONUT_START -->
+
+<!-- BUG_STATE:STATUS_DONUT_END -->
 <!-- BUG_STATE:DONUT_HINT_START -->
 
 <!-- BUG_STATE:DONUT_HINT_END -->
@@ -134,6 +140,7 @@
         <tr><th>Solver</th><th>Stage Patched</th><th>Timestamp (UTC)</th></tr>
         <!-- BUG_STATE:SOLVERS_LEFT_START -->
         <tr><td>@Fred-CodeCrafts</td><td>Bug 1/3 (`stack-logo`)</td><td>2026-12-11 17:17 UTC</td></tr>
+        <tr><td>@Fred-CodeCrafts</td><td>Bug 2/3 (`intro-quote`)</td><td>2026-12-11 21:59 UTC</td></tr>
         <tr><td>@Fred-CodeCrafts</td><td>Bug 3/3 (`source-holes` 🏆)</td><td>2026-12-12 04:41 UTC</td></tr>
         <!-- BUG_STATE:SOLVERS_LEFT_END -->
       </table>
@@ -142,7 +149,6 @@
       <table>
         <tr><th>Solver</th><th>Stage Patched</th><th>Timestamp (UTC)</th></tr>
         <!-- BUG_STATE:SOLVERS_RIGHT_START -->
-        <tr><td>@Fred-CodeCrafts</td><td>Bug 2/3 (`intro-quote`)</td><td>2026-12-11 21:59 UTC</td></tr>
         <!-- BUG_STATE:SOLVERS_RIGHT_END -->
       </table>
     </td>
