@@ -73,7 +73,7 @@
 <!-- BUG_STATE:STACK_END -->
       </p>
       <!-- BUG_STATE:STATUS_STACK_START -->
-<sub>✅ Bug 1/3 patched by @CygniCC!</sub>
+
 <!-- BUG_STATE:STATUS_STACK_END -->
     </td>
     <td width="42%" valign="top" align="center">
