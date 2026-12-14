@@ -65,7 +65,7 @@ if normalized_title == "fix 1/3: stack-logo":
         readme = replace_block(
             readme,
             "STATUS_STACK",
-            f"<blockquote><sub>✅ Bug 1/3 patched by @{author}!</sub></blockquote>",
+            f"<div align=\"center\"><sub>✅ Bug 1/3 patched by @{author}!</sub></div>",
         )
         readme = replace_block(
             readme,
@@ -107,14 +107,10 @@ elif normalized_title.startswith("fix 2/3:"):
         readme = replace_block(
             readme,
             "QUOTE",
-            '<i>"He loves her too early / She loved him too late."</i>',
+            f'<i>"He loves her too early / She loved him too late."</i> <sub>✅ Bug 2/3 patched by @{author}!</sub>',
         )
         readme = replace_block(readme, "QUOTE_HINT", "")
-        readme = replace_block(
-            readme,
-            "STATUS_QUOTE",
-            f"<sub>✅ Bug 2/3 patched by @{author}!</sub>",
-        )
+        readme = replace_block(readme, "STATUS_QUOTE", "")
         readme = replace_block(
             readme,
             "STATUS_DONUT",
