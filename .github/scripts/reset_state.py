@@ -38,13 +38,13 @@ def reset_expired_state(state, readme, now):
     readme = replace_block(
         readme,
         "STACK",
-        """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">
+        """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+bro%2C+patching+that+broken+stack+logo+for+you%21+%28this+is+a+simple+patch%2C+just+create+an+issue%29">
   <img src="./assets/stack-broken.svg" alt="ERR_404: Broken Stack Logo" />
 </a>""",
     )
     readme = replace_block(readme, "STATUS_STACK", """<blockquote>
   <b>⚠️ Bug 1/3 detected:</b><br />
-  Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+Frederick%2C+patching+that+broken+stack+logo+for+you!">open an issue here</a>).
+  Click the broken badge above (or <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+1%2F3%3A+stack-logo&body=Hey+bro%2C+patching+that+broken+stack+logo+for+you%21+%28this+is+a+simple+patch%2C+just+create+an+issue%29">open an issue here</a>).
 </blockquote>""")
     readme = replace_block(readme, "STATUS_QUOTE", "")
     readme = replace_block(readme, "STATUS_DONUT", "")
