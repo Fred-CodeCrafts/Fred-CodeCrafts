@@ -80,10 +80,9 @@
   <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
 </a>
 <br />
-<sub><code>CORE_AXIS: CALIBRATED</code></sub>
+<sub><code>🎉 BUG HUNT COMPLETE // 3/3 FOUND</code></sub>
 <!-- BUG_STATE:STATUS_DONUT_START -->
-<br />
-<sub>🎉 Bug 3/3 patched by @Fred-CodeCrafts! Hunt complete.</sub>
+
 <!-- BUG_STATE:STATUS_DONUT_END -->
 <!-- BUG_STATE:DONUT_HINT_START -->
 

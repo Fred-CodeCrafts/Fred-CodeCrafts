@@ -172,7 +172,7 @@ elif normalized_title.startswith("fix 3/3:"):
   <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
 </a>
 <br />
-<sub><code>CORE_AXIS: CALIBRATED</code></sub>
+<sub><code>🎉 BUG HUNT COMPLETE // 3/3 FOUND</code></sub>
 <!-- BUG_STATE:STATUS_DONUT_START -->
 
 <!-- BUG_STATE:STATUS_DONUT_END -->
@@ -180,11 +180,7 @@ elif normalized_title.startswith("fix 3/3:"):
 
 <!-- BUG_STATE:DONUT_HINT_END -->
 """)
-        readme = replace_block(
-            readme,
-            "STATUS_DONUT",
-            f"<br />\n<sub>🎉 Bug 3/3 patched by @{author}! Hunt complete.</sub>",
-        )
+        readme = replace_block(readme, "STATUS_DONUT", "")
         readme = replace_block(readme, "DONUT_HINT", "")
         readme = replace_block(
             readme,
