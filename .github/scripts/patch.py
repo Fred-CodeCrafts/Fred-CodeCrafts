@@ -64,7 +64,7 @@ if normalized_title == "fix 1/3: stack-logo":
         readme = replace_block(
             readme,
             "STATUS_STACK",
-            f"<blockquote><sub>✅ Bug 1/3 patched by @{author}!</sub></blockquote>",
+            f"<sub>✅ Bug 1/3 patched by @{author}!</sub>",
         )
         readme = replace_block(
             readme,
@@ -165,8 +165,6 @@ elif normalized_title.startswith("fix 3/3:"):
             "QUOTE",
             '<i>"He loves her too early / She loved him too late."</i>',
         )
-        readme = replace_block(readme, "STATUS_STACK", "")
-        readme = replace_block(readme, "STATUS_QUOTE", "")
         readme = replace_block(readme, "DONUT", """<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-calibrated.gif?plain=1">
   <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
 </a>
@@ -185,16 +183,7 @@ elif normalized_title.startswith("fix 3/3:"):
             f"<br />\n<sub>🎉 Bug 3/3 patched by @{author}! Hunt complete.</sub>",
         )
         readme = replace_block(readme, "DONUT_HINT", "")
-        readme = replace_block(
-            readme,
-            "COMPLETION",
-            f"""<div align="center">
-<blockquote>
-  <b>🎉 All 3 bugs found by @{author}!</b><br />
-  You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
-</blockquote>
-</div>""",
-        )
+        readme = replace_block(readme, "COMPLETION", "")
         readme = log_solver(readme, author, "Bug 3/3 (`source-holes` 🏆)", now)
 
         changed = "true"
