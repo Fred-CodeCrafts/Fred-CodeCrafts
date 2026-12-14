@@ -90,10 +90,10 @@
 </a>
 <br />
 <sub><code>CORE_AXIS: DRIFTING // ERR_0x03</code></sub>
-        <!-- BUG_STATE:STATUS_DONUT_START -->
+<!-- BUG_STATE:STATUS_DONUT_START -->
 
 <!-- BUG_STATE:STATUS_DONUT_END -->
-        <!-- BUG_STATE:DONUT_HINT_START -->
+<!-- BUG_STATE:DONUT_HINT_START -->
 
 <!-- BUG_STATE:DONUT_HINT_END -->
 
@@ -102,7 +102,6 @@
 <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
 <br />
 <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
-<!-- BUG_STATE:DONUT_END -->
 </td>
 </tr>
 </table>

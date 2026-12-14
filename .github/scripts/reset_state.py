@@ -55,12 +55,12 @@ def reset_expired_state(state, readme, now):
 </a>
 <br />
 <sub><code>CORE_AXIS: DRIFTING // ERR_0x03</code></sub>
-        <!-- BUG_STATE:STATUS_DONUT_START -->
+<!-- BUG_STATE:STATUS_DONUT_START -->
 
-        <!-- BUG_STATE:STATUS_DONUT_END -->
-        <!-- BUG_STATE:DONUT_HINT_START -->
+<!-- BUG_STATE:STATUS_DONUT_END -->
+<!-- BUG_STATE:DONUT_HINT_START -->
 
-        <!-- BUG_STATE:DONUT_HINT_END -->
+<!-- BUG_STATE:DONUT_HINT_END -->
 """,
     )
     readme = replace_block(readme, "QUOTE_HINT", "")
