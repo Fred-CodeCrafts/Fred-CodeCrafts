@@ -186,7 +186,16 @@ elif normalized_title.startswith("fix 3/3:"):
             f"<br />\n<sub>🎉 Bug 3/3 patched by @{author}! Hunt complete.</sub>",
         )
         readme = replace_block(readme, "DONUT_HINT", "")
-        readme = replace_block(readme, "COMPLETION", "")
+        readme = replace_block(
+            readme,
+            "COMPLETION",
+            f"""<div align="center">
+<blockquote>
+  <b>🎉 All 3 bugs found by @{author}!</b><br />
+  You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
+</blockquote>
+</div>""",
+        )
         readme = log_solver(readme, author, "Bug 3/3 (`source-holes` 🏆)", now)
 
         changed = "true"

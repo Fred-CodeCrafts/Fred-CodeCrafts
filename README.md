@@ -99,7 +99,12 @@
 </table>
 
 <!-- BUG_STATE:COMPLETION_START -->
-
+<div align="center">
+<blockquote>
+  <b>🎉 All 3 bugs found by @Fred-CodeCrafts!</b><br />
+  You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
+</blockquote>
+</div>
 <!-- BUG_STATE:COMPLETION_END -->
 
 ---
