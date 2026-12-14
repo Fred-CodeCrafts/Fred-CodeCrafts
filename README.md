@@ -5,18 +5,13 @@
 
 <div align="center">
   <!-- BUG_STATE:QUOTE_START -->
-<h3>
-  <i>"⠨⠶⠠⠓⠑ ⠇⠕⠧⠑⠎ ⠓⠑⠗ ⠞⠕⠕ ⠑⠁⠗⠇⠽ ⠌ ⠠⠎⠓⠑ ⠇⠕⠧⠑⠙ ⠓⠊⠍ ⠞⠕⠕ ⠇⠁⠞⠑⠲⠨⠄"</i>
-</h3>
+<i>"He loves her too early / She loved him too late."</i>
 <!-- BUG_STATE:QUOTE_END -->
   <!-- BUG_STATE:QUOTE_HINT_START -->
-<sub>
-  ⚠️ Bug 2/3: Decode the quote; no code changes are needed. Just submit an issue with your answer in brackets:
-  <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.
-</sub>
+
 <!-- BUG_STATE:QUOTE_HINT_END -->
 <!-- BUG_STATE:STATUS_QUOTE_START -->
-<sub>⚠️ Bug 2/3 detected — decode the quote.</sub>
+<sub>✅ Bug 2/3 patched by @Fred-CodeCrafts!</sub>
 <!-- BUG_STATE:STATUS_QUOTE_END -->
 </div>
 
@@ -99,10 +94,13 @@
 <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
 <!-- BUG_STATE:DONUT_END -->
 <!-- BUG_STATE:STATUS_DONUT_START -->
-
+<sub>⚠️ Bug 3/3 detected — the donut needs repair.</sub>
 <!-- BUG_STATE:STATUS_DONUT_END -->
 <!-- BUG_STATE:DONUT_HINT_START -->
-
+<br />
+<sub>
+  <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+3%2F3%3A+%5Bx%3Ay%3Az%3Aw%5D&body=Answer+format%3A+%5Bx%3Ay%3Az%3Aw%5D.">Submit an issue.</a>
+</sub>
 <!-- BUG_STATE:DONUT_HINT_END -->
 </td>
 </tr>
@@ -153,6 +151,7 @@
         <tr><th>Solver</th><th>Stage Patched</th><th>Timestamp (UTC)</th></tr>
         <!-- BUG_STATE:SOLVERS_RIGHT_START -->
         <tr><td>@Fred-CodeCrafts</td><td>Bug 1/3 (`stack-logo`)</td><td>2026-12-14 08:51 UTC</td></tr>
+<tr><td>@Fred-CodeCrafts</td><td>Bug 2/3 (`intro-quote`)</td><td>2026-12-14 08:58 UTC</td></tr>
 <!-- BUG_STATE:SOLVERS_RIGHT_END -->
       </table>
     </td>
