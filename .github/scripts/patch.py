@@ -69,13 +69,10 @@ if normalized_title == "fix 1/3: stack-logo":
         readme = replace_block(
             readme,
             "STATUS_QUOTE",
-            "<sub>⚠️ Bug 2/3 detected — decode the quote.</sub>",
+            """<sub>⚠️ Bug 2/3 detected — decode the quote. <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.</sub>""",
         )
         readme = replace_block(readme, "STATUS_DONUT", "")
-        readme = replace_block(readme, "QUOTE_HINT", """<sub>
-  ⚠️ Bug 2/3: Decode the quote; no code changes are needed. Just submit an issue with your answer in brackets:
-  <a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/issues/new?title=FIX+2%2F3%3A+%5BDECODED_TEXT_HERE%5D&body=Decoded+text%3A+%5BPASTE+YOUR+DECODED+TEXT+HERE%5D">submit Fix 2/3 here</a>.
-</sub>""")
+        readme = replace_block(readme, "QUOTE_HINT", "")
         readme = replace_block(readme, "DONUT_HINT", "")
         readme = log_solver(readme, author, "Bug 1/3 (`stack-logo`)", now)
 
