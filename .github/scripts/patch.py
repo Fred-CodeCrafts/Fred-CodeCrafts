@@ -65,7 +65,7 @@ if normalized_title == "fix 1/3: stack-logo":
         readme = replace_block(
             readme,
             "STATUS_STACK",
-            f"<sub>✅ Bug 1/3 patched by @{author}!</sub>",
+            f"<blockquote><sub>✅ Bug 1/3 patched by @{author}!</sub></blockquote>",
         )
         readme = replace_block(
             readme,
