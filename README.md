@@ -83,18 +83,18 @@
     </td>
     <td width="42%" valign="top" align="center">
       <!-- BUG_STATE:DONUT_START -->
-<a href="https://fred-codecrafts.github.io">
-  <img src="./assets/donut-glitched.gif" width="100%" alt="Off-axis spinning ASCII donut" />
+<a href="https://github.com/Fred-CodeCrafts/Fred-CodeCrafts/blob/main/assets/donut-calibrated.gif?plain=1">
+  <img src="./assets/donut-calibrated.gif" width="100%" alt="Sprinkled fixed ASCII donut" />
 </a>
 <br />
-<sub><code>CORE_AXIS: DRIFTING // ERR_0x03</code></sub>
+<sub><code>🎉 BUG HUNT COMPLETE // 3/3 FOUND</code></sub>
 <br />
 <img src="./assets/parrot-live.gif" width="100%" alt="Recolored parrot.live terminal animation" />
 <br />
 <sub>Parrot frames from <a href="https://github.com/hugomd/parrot.live">parrot.live</a>, based on <a href="https://github.com/jmhobbs/terminal-parrot">terminal-parrot</a> (MIT).</sub>
 <!-- BUG_STATE:DONUT_END -->
 <!-- BUG_STATE:STATUS_DONUT_START -->
-<sub>⚠️ Bug 3/3 detected — the donut needs repair.</sub>
+<sub>🎉 Bug 3/3 patched by @Fred-CodeCrafts! Hunt complete.</sub>
 <!-- BUG_STATE:STATUS_DONUT_END -->
 <!-- BUG_STATE:DONUT_HINT_START -->
 <br />
@@ -107,7 +107,12 @@
 </table>
 
 <!-- BUG_STATE:COMPLETION_START -->
-
+<div align="center">
+<blockquote>
+  <b>🎉 All 3 bugs found by @Fred-CodeCrafts!</b><br />
+  You inspected the source instead of stopping at the surface. Great job! I hope you had fun.
+</blockquote>
+</div>
 <!-- BUG_STATE:COMPLETION_END -->
 
 ---
@@ -152,6 +157,7 @@
         <!-- BUG_STATE:SOLVERS_RIGHT_START -->
         <tr><td>@Fred-CodeCrafts</td><td>Bug 1/3 (`stack-logo`)</td><td>2026-12-14 08:51 UTC</td></tr>
 <tr><td>@Fred-CodeCrafts</td><td>Bug 2/3 (`intro-quote`)</td><td>2026-12-14 08:58 UTC</td></tr>
+<tr><td>@Fred-CodeCrafts</td><td>Bug 3/3 (`source-holes` 🏆)</td><td>2026-12-14 09:00 UTC</td></tr>
 <!-- BUG_STATE:SOLVERS_RIGHT_END -->
       </table>
     </td>
