@@ -46,10 +46,6 @@ def fetch_repositories():
         repo
         for repo in repos
         if not repo.get("fork")
-        and (
-            not repo.get("private")
-            or (repo.get("owner") or {}).get("login", "").lower() == USER.lower()
-        )
         and (repo.get("full_name") or "").lower() != PROFILE_REPOSITORY
     ]
 
